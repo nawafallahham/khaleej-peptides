@@ -29,3 +29,27 @@ export function ratingForProduct(productId: string): { average: number; count: n
   const average = matches.reduce((sum, r) => sum + r.rating, 0) / matches.length;
   return { average, count: matches.length };
 }
+
+/** Some imported reviews carry no real name (just "."), so show those as anonymous. */
+export function reviewerName(r: Review): string {
+  return /\p{L}/u.test(r.name) ? r.name : "Anonymous";
+}
+
+export interface ReviewSummary {
+  count: number;
+  average: number;
+  /** number of reviews at 5, 4, 3, 2 and 1 stars, in that order */
+  spread: { stars: number; count: number }[];
+}
+
+export function summarise(reviews: Review[]): ReviewSummary {
+  const count = reviews.length;
+  return {
+    count,
+    average: count ? reviews.reduce((s, r) => s + r.rating, 0) / count : 0,
+    spread: [5, 4, 3, 2, 1].map((stars) => ({
+      stars,
+      count: reviews.filter((r) => Math.round(r.rating) === stars).length,
+    })),
+  };
+}

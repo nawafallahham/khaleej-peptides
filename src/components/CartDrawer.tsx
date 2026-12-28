@@ -1,53 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useStore, buildWhatsAppOrder } from "@/lib/store";
+import { useStore, buildWhatsAppOrder, type CartView } from "@/lib/store";
+import { coverImage, getProduct } from "@/lib/products";
 import {
   EMPTY_DETAILS,
   validateCheckout,
   type CheckoutDetails,
   type CheckoutErrors,
 } from "@/lib/checkout";
-import { CloseIcon, MinusIcon, PlusIcon, CartIcon, WhatsAppIcon } from "./icons";
-import { VialThumb } from "./VialThumb";
+import { CloseIcon, WhatsAppIcon } from "./icons";
+import Modal from "./Modal";
+import { ProductPhoto } from "./ProductPhoto";
+import QtyStepper from "./QtyStepper";
 import CheckoutForm from "./CheckoutForm";
 
 const DETAILS_KEY = "kp_checkout_details";
 
 export default function CartDrawer() {
-  const { cartOpen, setCartOpen, cart, fmt, subtotal, setQty, removeFromCart } = useStore();
+  const { cartView } = useStore();
+  // Mounted only while open, so it always starts from the requested step.
+  return cartView ? <Drawer view={cartView} /> : null;
+}
 
-  const [step, setStep] = useState<"cart" | "details">("cart");
-  // Restore previously entered details so a repeat order isn't retyped. Read
-  // lazily rather than in an effect — the drawer renders null until opened, so
-  // there is no server/client markup to mismatch.
-  const [details, setDetails] = useState<CheckoutDetails>(() => {
-    if (typeof window === "undefined") return EMPTY_DETAILS;
-    try {
-      const saved = localStorage.getItem(DETAILS_KEY);
-      return saved ? { ...EMPTY_DETAILS, ...JSON.parse(saved) } : EMPTY_DETAILS;
-    } catch {
-      return EMPTY_DETAILS;
-    }
-  });
-  const [errors, setErrors] = useState<CheckoutErrors>({});
-
-  useEffect(() => {
-    document.body.style.overflow = cartOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [cartOpen]);
-
-  if (!cartOpen) return null;
-
-  /** Close and rewind to the cart step, so reopening never lands mid-checkout. */
-  function closeCart() {
-    setStep("cart");
-    setErrors({});
-    setCartOpen(false);
+function readSavedDetails(): CheckoutDetails {
+  try {
+    const saved = localStorage.getItem(DETAILS_KEY);
+    return saved ? { ...EMPTY_DETAILS, ...JSON.parse(saved) } : EMPTY_DETAILS;
+  } catch {
+    return EMPTY_DETAILS;
   }
+}
+
+function Drawer({ view }: { view: CartView }) {
+  const { openCart, closeCart, cart, cartCount, fmt, subtotal, setQty, removeFromCart } = useStore();
+  // Previously entered details are restored so a repeat order isn't retyped.
+  const [details, setDetails] = useState<CheckoutDetails>(readSavedDetails);
+  const [errors, setErrors] = useState<CheckoutErrors>({});
+  const [sent, setSent] = useState<string | null>(null);
+  const empty = cart.length === 0;
+  const step = empty ? "cart" : view;
 
   function patchDetails(patch: Partial<CheckoutDetails>) {
     setDetails((d) => ({ ...d, ...patch }));
@@ -63,6 +56,9 @@ export default function CartDrawer() {
     const found = validateCheckout(details);
     if (Object.keys(found).length > 0) {
       setErrors(found);
+      // Take the customer to the first thing that needs fixing.
+      const first = (["name", "emirate", "address", "payment"] as const).find((k) => found[k]);
+      document.getElementById(`co-${first}`)?.focus();
       return;
     }
 
@@ -113,148 +109,105 @@ export default function CartDrawer() {
     }
 
     const url = buildWhatsAppOrder(cart, orderRef, details);
-    window.open(url, "_blank");
+    setSent(url);
+    // Some in-app browsers block new tabs; fall back to this one so the order is never lost.
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    else window.location.href = url;
   }
 
   return (
-    <div className="fixed inset-0 z-[90]" role="dialog" aria-modal="true" aria-label="Shopping cart">
-      <div
-        className="absolute inset-0 bg-plum-ink/40"
-        style={{ animation: "scrim-in 0.25s ease both" }}
-        onClick={closeCart}
-      />
-      <aside
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
-        style={{ animation: "drawer-in 0.32s cubic-bezier(0.22,1,0.36,1) both" }}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 className="font-display text-2xl font-medium text-plum-deep">
-            {step === "cart" ? "Your Selection" : "Delivery Details"}
+    <Modal
+      label={step === "cart" ? "Your cart" : "Delivery details"}
+      onClose={closeCart}
+      className="m-0 ml-auto h-dvh w-full max-w-md bg-white sm:shadow-2xl"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line pl-5 pr-2">
+          <h2 className="font-display text-xl font-bold">
+            {step === "cart" ? "Your cart" : "Delivery details"}
+            {step === "cart" && !empty && <span className="font-normal text-ink-soft"> ({cartCount})</span>}
           </h2>
-          <button
-            onClick={closeCart}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-blush"
-            aria-label="Close cart"
-          >
+          <button onClick={closeCart} className="flex h-11 w-11 items-center justify-center rounded-control hover:bg-wash" aria-label="Close cart">
             <CloseIcon />
           </button>
         </div>
 
-        {/* Items */}
-        {cart.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blush text-rosegold-deep">
-              <CartIcon width={28} height={28} />
-            </div>
-            <p className="text-sm text-ink-soft">Your cart is empty.</p>
-            <Link href="/shop" onClick={closeCart} className="btn-ghost text-sm">
-              Browse Catalog
-            </Link>
+        {empty ? (
+          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+            <p className="font-display text-xl font-bold">Your cart is empty</p>
+            <p className="mt-2 max-w-xs text-ink-soft">Add a pen or vial and it will show up here, ready to send to us on WhatsApp.</p>
+            <Link href="/shop" onClick={closeCart} className="btn-primary mt-6">Browse products</Link>
           </div>
         ) : step === "details" ? (
-          <div className="flex-1 overflow-y-auto px-6 py-5">
+          <form
+            id="checkout"
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              orderNow();
+            }}
+            className="flex-1 overflow-y-auto p-5"
+          >
             <CheckoutForm details={details} errors={errors} onChange={patchDetails} />
-          </div>
+          </form>
         ) : (
-          <div className="flex-1 overflow-y-auto px-6 py-4">
-            <ul className="divide-y divide-line">
-              {cart.map((l) => (
+          <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
+            {cart.map((l) => {
+              const product = getProduct(l.productId);
+              const photo = product?.variants.find((v) => v.label === l.variantLabel)?.image ?? (product && coverImage(product));
+              return (
                 <li key={`${l.productId}-${l.variantLabel}`} className="flex gap-4 py-4">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-line bg-mist/50">
-                    <VialThumb cap={l.cap} form={l.form} size={44} />
-                  </div>
-                  <div className="flex flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <Link
-                          href={`/shop/${l.productId}`}
-                          onClick={closeCart}
-                          className="text-sm font-semibold text-ink hover:text-plum"
-                        >
-                          {l.name}
-                        </Link>
-                        <p className="text-[0.72rem] text-ink-soft">{l.variantLabel}</p>
-                      </div>
+                  <ProductPhoto src={photo} alt="" form={l.form} sizes="96px" className="h-20 w-24 shrink-0 rounded-control" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <Link href={`/shop/${l.productId}`} onClick={closeCart} className="font-semibold leading-snug hover:underline">{l.name}</Link>
+                      <span className="shrink-0 font-semibold">{fmt(l.unitPrice * l.qty)}</span>
+                    </div>
+                    <p className="text-sm text-ink-soft">{l.variantLabel} {l.form}</p>
+                    <div className="mt-2 flex items-center justify-between">
+                      <QtyStepper qty={l.qty} label={`${l.name} ${l.variantLabel}`} onChange={(q) => setQty(l.productId, l.variantLabel, q)} min={0} />
                       <button
                         onClick={() => removeFromCart(l.productId, l.variantLabel)}
-                        className="text-ink-soft/60 hover:text-plum"
-                        aria-label="Remove"
+                        className="min-h-10 px-2 text-sm font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
                       >
-                        <CloseIcon width={16} height={16} />
+                        Remove<span className="sr-only"> {l.name} {l.variantLabel}</span>
                       </button>
-                    </div>
-                    <div className="mt-2 flex items-center justify-between">
-                      <div className="flex items-center rounded-full border border-line">
-                        <button
-                          onClick={() => setQty(l.productId, l.variantLabel, l.qty - 1)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full text-ink-soft hover:text-plum"
-                          aria-label="Decrease"
-                        >
-                          <MinusIcon width={14} height={14} />
-                        </button>
-                        <span className="w-7 text-center text-sm font-semibold text-ink">{l.qty}</span>
-                        <button
-                          onClick={() => setQty(l.productId, l.variantLabel, l.qty + 1)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full text-ink-soft hover:text-plum"
-                          aria-label="Increase"
-                        >
-                          <PlusIcon width={14} height={14} />
-                        </button>
-                      </div>
-                      <span className="text-sm font-semibold text-plum-deep">
-                        {fmt(l.unitPrice * l.qty)}
-                      </span>
                     </div>
                   </div>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         )}
 
-        {/* Footer */}
-        {cart.length > 0 && (
-          <div className="border-t border-line px-6 py-5">
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-ink-soft">Subtotal</span>
-              <span className="font-display text-2xl font-medium text-plum-deep">{fmt(subtotal)}</span>
+        {!empty && (
+          <div className="shrink-0 border-t border-line p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+            <div className="flex items-baseline justify-between">
+              <span className="font-semibold">Subtotal</span>
+              <span className="font-display text-2xl font-bold">{fmt(subtotal)}</span>
             </div>
+            <p className="mt-1 text-sm text-ink-soft">Prices include VAT. We confirm delivery with you on WhatsApp.</p>
             {step === "cart" ? (
-              <>
-                <button
-                  onClick={() => setStep("details")}
-                  className="btn-primary mt-4 flex w-full items-center justify-center gap-2 text-sm"
-                >
-                  Continue to Delivery Details
-                </button>
-                <button
-                  onClick={closeCart}
-                  className="mt-2 w-full py-2 text-center text-xs font-medium text-ink-soft hover:text-plum"
-                >
-                  Continue browsing
-                </button>
-              </>
+              <button onClick={() => openCart("details")} className="btn-primary mt-4 w-full">Continue to delivery details</button>
             ) : (
               <>
-                <button
-                  onClick={orderNow}
-                  className="btn-primary mt-4 flex w-full items-center justify-center gap-2 text-sm"
-                >
-                  <WhatsAppIcon width={18} height={18} />
-                  Send Order on WhatsApp
+                <button type="submit" form="checkout" className="btn-whatsapp mt-4 w-full">
+                  <WhatsAppIcon width={20} height={20} />
+                  Send order on WhatsApp
                 </button>
-                <button
-                  onClick={() => setStep("cart")}
-                  className="mt-2 w-full py-2 text-center text-xs font-medium text-ink-soft hover:text-plum"
-                >
-                  Back to cart
-                </button>
+                {sent && (
+                  <p role="status" className="mt-3 text-sm">
+                    Press send in WhatsApp to finish. Didn’t open?{" "}
+                    <a className="link" href={sent} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+                  </p>
+                )}
+                <button onClick={() => openCart("cart")} className="mt-1 min-h-11 w-full font-medium text-ink-soft hover:text-ink">Back to cart</button>
               </>
             )}
           </div>
         )}
-      </aside>
-    </div>
+      </div>
+    </Modal>
   );
 }

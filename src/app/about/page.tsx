@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="eyebrow mb-4 text-rosegold-deep">About</p>
-      <h1 className="font-display text-4xl font-semibold leading-tight text-plum-deep">
+      <h1 className="h-page">
         About &amp; Research-Use Positioning
       </h1>
       <p className="mt-3 border-b border-line pb-8 text-sm text-ink-soft">
@@ -35,7 +34,7 @@ export default function AboutPage() {
           equivalent regulatory authority. We make no medical, therapeutic, or diagnostic claims,
           and our product information describes each material&rsquo;s identity and chemistry for
           research verification only. See our{" "}
-          <Link href="/compliance" className="text-rosegold-deep underline-offset-4 hover:underline">
+          <Link href="/compliance" className="link">
             Compliance policy
           </Link>{" "}
           for the full research-use acknowledgement.
@@ -63,12 +62,12 @@ export default function AboutPage() {
       </Section>
 
       <div className="surface-card mt-10 p-6">
-        <h2 className="mb-3 text-base font-semibold text-plum-deep">Contact</h2>
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <h2 className="mb-3 font-display text-xl font-bold">Contact</h2>
+        <p className="leading-relaxed text-ink-soft">
           Questions about our materials, testing, or a certificate of analysis? Write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>
@@ -76,7 +75,7 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <p className="mt-8 text-center text-xs text-ink-soft/70">
+      <p className="mt-8 text-center text-sm text-ink-soft">
         <Link href="/compliance" className="underline-offset-4 hover:text-plum hover:underline">
           Compliance
         </Link>
@@ -96,8 +95,8 @@ export default function AboutPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-10">
-      <h2 className="mb-3 text-base font-semibold text-plum-deep">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-ink-soft">{children}</div>
+      <h2 className="mb-3 font-display text-xl font-bold">{title}</h2>
+      <div className="space-y-3 leading-relaxed text-ink-soft">{children}</div>
     </div>
   );
 }

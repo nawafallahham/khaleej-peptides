@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { WHATSAPP_NUMBER } from "@/lib/constants";
+import { whatsappLink } from "@/lib/constants";
 import { CheckIcon, CloseIcon, StarIcon } from "./icons";
+import Modal from "./Modal";
 
 function buildReviewWhatsAppUrl(name: string, rating: number, text: string, productName?: string) {
   const lines = [
@@ -14,7 +15,7 @@ function buildReviewWhatsAppUrl(name: string, rating: number, text: string, prod
     "",
     text.trim(),
   ];
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return whatsappLink(lines.join("\n"));
 }
 
 export default function WriteReview({ productId, productName }: { productId?: string; productName?: string }) {
@@ -58,33 +59,23 @@ export default function WriteReview({ productId, productName }: { productId?: st
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="btn-ghost text-sm">
-        Write a Review
+      <button onClick={() => setOpen(true)} className="btn-ghost">
+        Write a review
       </button>
 
       {open && (
-        <div
-          className="fixed inset-0 z-[95] flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Write a review"
+        <Modal
+          label="Write a review"
+          onClose={close}
+          className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-md overflow-y-auto rounded-card bg-white p-6"
         >
-          <div
-            className="absolute inset-0 bg-plum-ink/40"
-            style={{ animation: "scrim-in 0.25s ease both" }}
-            onClick={close}
-          />
-          <div
-            className="surface-card relative w-full max-w-md p-6"
-            style={{ animation: "pop-in 0.2s ease both" }}
-          >
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-xl font-medium text-plum-deep">
-                {productName ? `Review ${productName}` : "Write a Review"}
+              <h2 className="font-display text-xl font-bold">
+                {productName ? `Review ${productName}` : "Write a review"}
               </h2>
               <button
                 onClick={close}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-ink-soft hover:bg-blush"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-blush"
                 aria-label="Close"
               >
                 <CloseIcon />
@@ -93,16 +84,16 @@ export default function WriteReview({ productId, productName }: { productId?: st
 
             {status === "sent" ? (
               <div className="py-4 text-center">
-                <p className="text-sm text-ink">Thanks! Your review is in for a quick check before it goes live.</p>
-                <button onClick={close} className="btn-ghost mt-4 text-sm">
+                <p>Thanks! Your review is in for a quick check before it goes live.</p>
+                <button onClick={close} className="btn-ghost mt-4">
                   Close
                 </button>
               </div>
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-plum-deep">
-                    Your Rating
+                  <label className="mb-2 block font-semibold">
+                    Your rating
                   </label>
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, i) => {
@@ -115,7 +106,7 @@ export default function WriteReview({ productId, productName }: { productId?: st
                           onClick={() => setRating(value)}
                           onMouseEnter={() => setHoverRating(value)}
                           onMouseLeave={() => setHoverRating(0)}
-                          className={filled ? "text-rosegold-deep" : "text-line"}
+                          className={`p-1.5 ${filled ? "text-gold" : "text-line"}`}
                           aria-label={`${value} star${value > 1 ? "s" : ""}`}
                         >
                           <StarIcon width={26} height={26} />
@@ -126,21 +117,21 @@ export default function WriteReview({ productId, productName }: { productId?: st
                 </div>
 
                 <div>
-                  <label htmlFor="review-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-plum-deep">
-                    Your Name
+                  <label htmlFor="review-name" className="mb-1.5 block font-semibold">
+                    Your name
                   </label>
                   <input
                     id="review-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Ahmed"
-                    className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-rosegold"
+                    className="input"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="review-text" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-plum-deep">
-                    Your Review
+                  <label htmlFor="review-text" className="mb-1.5 block font-semibold">
+                    Your review
                   </label>
                   <textarea
                     id="review-text"
@@ -148,16 +139,16 @@ export default function WriteReview({ productId, productName }: { productId?: st
                     onChange={(e) => setText(e.target.value)}
                     rows={4}
                     placeholder="Tell us about your ordering experience..."
-                    className="w-full resize-none rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-rosegold"
+                    className="input resize-none"
                   />
                 </div>
 
-                <p className="text-[0.7rem] leading-relaxed text-ink-soft">
+                <p className="text-sm text-ink-soft">
                   Reviews are checked before they&apos;re published on the site.
                 </p>
 
                 {status === "error" && (
-                  <p className="text-xs text-rosegold-deep">
+                  <p className="text-sm font-medium text-alert">
                     Couldn&apos;t submit that —{" "}
                     <a
                       className="underline"
@@ -174,15 +165,14 @@ export default function WriteReview({ productId, productName }: { productId?: st
                 <button
                   onClick={submit}
                   disabled={!canSubmit || status === "sending"}
-                  className="btn-primary flex w-full items-center justify-center gap-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-primary flex w-full items-center justify-center gap-2 disabled:bg-line disabled:text-ink-soft"
                 >
                   <CheckIcon width={18} height={18} />
-                  {status === "sending" ? "Submitting…" : "Submit Review"}
+                  {status === "sending" ? "Submitting…" : "Submit review"}
                 </button>
               </div>
             )}
-          </div>
-        </div>
+        </Modal>
       )}
     </>
   );

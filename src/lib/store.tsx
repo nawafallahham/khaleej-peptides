@@ -3,12 +3,12 @@
 import React, {
   createContext,
   useContext,
-  useEffect,
+  useMemo,
   useState,
-  useCallback,
+  useSyncExternalStore,
 } from "react";
-import { formatPrice, PRODUCTS } from "./products";
-import { WHATSAPP_NUMBER } from "./constants";
+import { formatPrice, getProduct } from "./products";
+import { whatsappLink } from "./constants";
 import type { CheckoutDetails } from "./checkout";
 
 export interface CartLine {
@@ -21,6 +21,8 @@ export interface CartLine {
   form: string;
 }
 
+export type CartView = "cart" | "details";
+
 interface StoreState {
   fmt: (aed: number) => string;
 
@@ -32,8 +34,14 @@ interface StoreState {
   cartCount: number;
   subtotal: number; // AED
 
-  cartOpen: boolean;
-  setCartOpen: (v: boolean) => void;
+  /** which step of the cart drawer is showing; null when closed */
+  cartView: CartView | null;
+  openCart: (view?: CartView) => void;
+  closeCart: () => void;
+
+  /** last thing added, shown briefly in the confirmation toast */
+  lastAdded: { label: string; at: number } | null;
+  dismissAdded: () => void;
 
   verified: boolean;
   verify: () => void;
@@ -44,98 +52,154 @@ const StoreContext = createContext<StoreState | null>(null);
 const CART_KEY = "peptiva_cart_v1";
 const AGE_KEY = "peptiva_verified_v1";
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartLine[]>([]);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [verified, setVerified] = useState(true); // assume true until hydrated to avoid SSR flash
-  const [hydrated, setHydrated] = useState(false);
+const MAX_QTY = 99;
+const EMPTY_CART: CartLine[] = [];
 
-  // Hydrate from localStorage
-  useEffect(() => {
-    try {
-      const c = localStorage.getItem(CART_KEY);
-      if (c) setCart(JSON.parse(c));
-      setVerified(localStorage.getItem(AGE_KEY) === "1");
-    } catch {
-      setVerified(false);
+// The cart and age acknowledgement live in localStorage and are read through
+// useSyncExternalStore, so server markup and hydration always agree and a
+// second open tab stays in step.
+const listeners = new Set<() => void>();
+let cartCache: CartLine[] | null = null;
+let verifiedCache: boolean | null = null;
+
+function emit() {
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  function onStorage(e: StorageEvent) {
+    if (e.key === CART_KEY || e.key === AGE_KEY || e.key === null) {
+      cartCache = null;
+      verifiedCache = null;
+      listener();
     }
-    setHydrated(true);
-  }, []);
+  }
+  listeners.add(listener);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
 
-  useEffect(() => {
-    if (hydrated) localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  }, [cart, hydrated]);
+/**
+ * Re-check a saved cart against the live catalogue: drops anything no longer
+ * sold and refreshes prices, so an old cart can never order at an old price.
+ */
+function reconcile(saved: unknown): CartLine[] {
+  if (!Array.isArray(saved)) return EMPTY_CART;
+  return saved.flatMap((l): CartLine[] => {
+    const product = getProduct(l?.productId);
+    const variant = product?.variants.find((v) => v.label === l?.variantLabel);
+    const qty = Math.min(MAX_QTY, Math.floor(Number(l?.qty)));
+    if (!product || !variant || !(qty > 0)) return [];
+    return [
+      {
+        productId: product.id,
+        name: product.name,
+        variantLabel: variant.label,
+        unitPrice: variant.price,
+        qty,
+        cap: product.cap,
+        form: product.form,
+      },
+    ];
+  });
+}
 
-  const fmt = useCallback((aed: number) => formatPrice(aed), []);
-
-  const addToCart = useCallback(
-    (line: Omit<CartLine, "qty">, qty = 1) => {
-      setCart((prev) => {
-        const idx = prev.findIndex(
-          (l) => l.productId === line.productId && l.variantLabel === line.variantLabel
-        );
-        if (idx >= 0) {
-          const next = [...prev];
-          next[idx] = { ...next[idx], qty: next[idx].qty + qty };
-          return next;
-        }
-        return [...prev, { ...line, qty }];
-      });
-      setCartOpen(true);
-    },
-    []
-  );
-
-  const removeFromCart = useCallback((productId: string, variantLabel: string) => {
-    setCart((prev) =>
-      prev.filter((l) => !(l.productId === productId && l.variantLabel === variantLabel))
-    );
-  }, []);
-
-  const setQty = useCallback((productId: string, variantLabel: string, qty: number) => {
-    setCart((prev) =>
-      prev
-        .map((l) =>
-          l.productId === productId && l.variantLabel === variantLabel
-            ? { ...l, qty: Math.max(0, qty) }
-            : l
-        )
-        .filter((l) => l.qty > 0)
-    );
-  }, []);
-
-  const clearCart = useCallback(() => setCart([]), []);
-
-  const verify = useCallback(() => {
-    setVerified(true);
+function readCart(): CartLine[] {
+  if (cartCache === null) {
     try {
-      localStorage.setItem(AGE_KEY, "1");
-    } catch {}
-  }, []);
+      cartCache = reconcile(JSON.parse(localStorage.getItem(CART_KEY) ?? "[]"));
+    } catch {
+      cartCache = EMPTY_CART;
+    }
+  }
+  return cartCache;
+}
 
-  const cartCount = cart.reduce((n, l) => n + l.qty, 0);
-  const subtotal = cart.reduce((s, l) => s + l.unitPrice * l.qty, 0);
+function writeCart(next: CartLine[]) {
+  cartCache = next;
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(next));
+  } catch {}
+  emit();
+}
 
-  return (
-    <StoreContext.Provider
-      value={{
-        fmt,
-        cart,
-        addToCart,
-        removeFromCart,
-        setQty,
-        clearCart,
-        cartCount,
-        subtotal,
-        cartOpen,
-        setCartOpen,
-        verified: hydrated ? verified : true,
-        verify,
-      }}
-    >
-      {children}
-    </StoreContext.Provider>
+function readVerified(): boolean {
+  if (verifiedCache === null) {
+    try {
+      verifiedCache = localStorage.getItem(AGE_KEY) === "1";
+    } catch {
+      verifiedCache = false;
+    }
+  }
+  return verifiedCache;
+}
+
+const sameLine = (l: CartLine, productId: string, variantLabel: string) =>
+  l.productId === productId && l.variantLabel === variantLabel;
+
+function removeFromCart(productId: string, variantLabel: string) {
+  writeCart(readCart().filter((l) => !sameLine(l, productId, variantLabel)));
+}
+
+function setQty(productId: string, variantLabel: string, qty: number) {
+  const next = Math.min(MAX_QTY, qty);
+  if (next <= 0) return removeFromCart(productId, variantLabel);
+  writeCart(readCart().map((l) => (sameLine(l, productId, variantLabel) ? { ...l, qty: next } : l)));
+}
+
+function clearCart() {
+  writeCart(EMPTY_CART);
+}
+
+function verify() {
+  verifiedCache = true;
+  try {
+    localStorage.setItem(AGE_KEY, "1");
+  } catch {}
+  emit();
+}
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const cart = useSyncExternalStore(subscribe, readCart, () => EMPTY_CART);
+  // Treated as verified on the server so the gate never flashes for returning visitors.
+  const verified = useSyncExternalStore(subscribe, readVerified, () => true);
+  const [cartView, setCartView] = useState<CartView | null>(null);
+  const [lastAdded, setLastAdded] = useState<StoreState["lastAdded"]>(null);
+
+  const value = useMemo<StoreState>(
+    () => ({
+      fmt: formatPrice,
+      cart,
+      addToCart(line, qty = 1) {
+        const current = readCart();
+        const existing = current.find((l) => sameLine(l, line.productId, line.variantLabel));
+        if (existing) setQty(line.productId, line.variantLabel, existing.qty + qty);
+        else writeCart([...current, { ...line, qty }]);
+        setLastAdded({ label: `${line.name} ${line.variantLabel}`, at: Date.now() });
+      },
+      removeFromCart,
+      setQty,
+      clearCart,
+      cartCount: cart.reduce((n, l) => n + l.qty, 0),
+      subtotal: cart.reduce((s, l) => s + l.unitPrice * l.qty, 0),
+      cartView,
+      openCart(view = "cart") {
+        setLastAdded(null);
+        setCartView(view);
+      },
+      closeCart: () => setCartView(null),
+      lastAdded,
+      dismissAdded: () => setLastAdded(null),
+      verified,
+      verify,
+    }),
+    [cart, cartView, lastAdded, verified]
   );
+
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
 export function useStore() {
@@ -174,12 +238,5 @@ export function buildWhatsAppOrder(
     "",
     "Please confirm availability and next steps. Thank you!",
   ];
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return whatsappLink(lines.join("\n"));
 }
-
-/** Helper to look up product name list for search */
-export const PRODUCT_INDEX = PRODUCTS.map((p) => ({
-  id: p.id,
-  name: p.name,
-  subtitle: p.subtitle ?? "",
-}));
