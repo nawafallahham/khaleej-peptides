@@ -81,8 +81,8 @@ export default function ProductCard({ product }: { product: Product }) {
         {!many && <p className="mt-3 hidden min-h-8 items-center text-sm font-semibold sm:flex">{variant.label}</p>}
 
         <div className="mt-auto pt-3">
-          <p className="price text-xl sm:text-2xl">
-            {many && <span className="text-sm font-medium tracking-normal text-ink-soft sm:hidden">From </span>}
+          <p className="price whitespace-nowrap text-lg sm:text-2xl">
+            {many && <span className="text-xs font-medium tracking-normal text-ink-soft sm:hidden">From </span>}
             <span className="sm:hidden">{formatPrice(fromPrice(product))}</span>
             <span className="hidden sm:inline">{formatPrice(variant.price)}</span>
           </p>
