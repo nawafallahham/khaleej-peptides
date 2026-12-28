@@ -43,6 +43,10 @@ export default function ContactPage() {
             <span className="flex items-center gap-2 font-semibold"><MailIcon /> Email</span>
             <a href={`mailto:${SUPPORT_EMAIL}`} className="link mt-1 inline-block py-1">{SUPPORT_EMAIL}</a>
           </p>
+          <p>
+            <span className="font-semibold">Business address</span>
+            <span className="mt-1 block text-ink-soft">Sharjah, United Arab Emirates</span>
+          </p>
           <p className="text-ink-soft">
             Many answers are already in the <Link href="/faq" className="link">FAQ</Link>.
           </p>

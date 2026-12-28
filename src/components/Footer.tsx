@@ -69,7 +69,7 @@ export default function Footer() {
             vitro laboratory research. They are not for human consumption or for therapeutic, diagnostic or veterinary
             use, and have not been evaluated by any regulatory authority.
           </p>
-          <p className="mt-4">© {new Date().getFullYear()} Khaleej Peptides, United Arab Emirates</p>
+          <p className="mt-4">© {new Date().getFullYear()} Khaleej Peptides, Sharjah, United Arab Emirates</p>
         </div>
       </div>
     </footer>

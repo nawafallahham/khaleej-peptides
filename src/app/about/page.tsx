@@ -71,7 +71,7 @@ export default function AboutPage() {
           >
             support@khaleejpeptides.com
           </a>
-          . Khaleej Peptides · United Arab Emirates.
+          . Khaleej Peptides · Sharjah, United Arab Emirates.
         </p>
       </div>
 

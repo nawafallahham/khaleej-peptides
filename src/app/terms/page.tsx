@@ -123,7 +123,7 @@ export default function TermsPage() {
       <Section title="10. Returns and Refunds">
         <p>
           See also our <Link href="/delivery" className="link">Delivery and returns</Link> page. Approved returns
-          must be unopened, unused, in original packaging, and requested within 48 hours of
+          must be unopened, unused, in original packaging, and requested within 30 days of
           delivery. Refunds are issued to your original payment method within 5–10 business days
           of approval. Shipping fees are non-refundable unless the return is due to our error.
         </p>

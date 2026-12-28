@@ -25,7 +25,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can I return an order?",
-    a: "Approved returns must be unopened, unused, in original packaging, and requested within 48 hours of delivery. Refunds go back to your original payment method within 5 to 10 business days of approval.",
+    a: "Approved returns must be unopened, unused, in original packaging, and requested within 30 days of delivery. Refunds go back to your original payment method within 5 to 10 business days of approval.",
   },
   {
     q: "Who can buy from Khaleej Peptides?",
