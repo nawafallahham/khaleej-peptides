@@ -9,15 +9,14 @@ export const metadata: Metadata = {
 export default function CompliancePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="eyebrow mb-4 text-rosegold-deep">Legal</p>
-      <h1 className="font-display text-4xl font-semibold leading-tight text-plum-deep">
+      <h1 className="h-page">
         Research Use Only, Without Exception.
       </h1>
       <p className="mt-3 border-b border-line pb-8 text-sm text-ink-soft">
         Last updated 13 June 2026
       </p>
 
-      <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+      <p className="mt-8 leading-relaxed text-ink-soft">
         Khaleej Peptides sells laboratory research compounds to qualified researchers. The terms
         below govern every order on the platform.
       </p>
@@ -33,7 +32,7 @@ export default function CompliancePage() {
       </Section>
 
       <Section title="Research-Use-Only Acknowledgement">
-        <p className="text-xs uppercase tracking-[0.14em] text-ink-soft/70">
+        <p className="text-sm">
           Last updated 29 May 2026 · Effective 29 May 2026
         </p>
         <p>
@@ -46,9 +45,9 @@ export default function CompliancePage() {
           <li>I am at least twenty-one (21) years of age, or the age of majority in my jurisdiction, whichever is greater.</li>
           <li>
             I have read, understood, and accept Khaleej Peptides&rsquo;{" "}
-            <Link href="/terms" className="text-rosegold-deep underline-offset-4 hover:underline">Terms</Link>,
+            <Link href="/terms" className="link">Terms</Link>,
             Shipping Policy, Returns Policy,{" "}
-            <Link href="/privacy-policy" className="text-rosegold-deep underline-offset-4 hover:underline">Privacy Policy</Link>,
+            <Link href="/privacy-policy" className="link">Privacy Policy</Link>,
             and this Compliance &amp; Research-Use-Only Policy.
           </li>
           <li>
@@ -104,7 +103,7 @@ export default function CompliancePage() {
           <li>
             No misuse of the website itself, including scraping, automated ordering, or
             fraudulent accounts. See the Acceptable Use section of our{" "}
-            <Link href="/terms" className="text-rosegold-deep underline-offset-4 hover:underline">Terms</Link>.
+            <Link href="/terms" className="link">Terms</Link>.
           </li>
         </ul>
       </Section>
@@ -118,13 +117,13 @@ export default function CompliancePage() {
       </Section>
 
       <div className="surface-card mt-10 p-6">
-        <h2 className="mb-3 text-base font-semibold text-plum-deep">Reporting Concerns</h2>
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <h2 className="mb-3 font-display text-xl font-bold">Reporting Concerns</h2>
+        <p className="leading-relaxed text-ink-soft">
           If you have a compliance concern, a misuse you&rsquo;ve witnessed, a counterfeit Khaleej
           Peptides vial in circulation, or a regulatory question, write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>
@@ -137,7 +136,7 @@ export default function CompliancePage() {
         Khaleej Peptides isn&rsquo;t for you. We don&rsquo;t flex on this.
       </p>
 
-      <p className="mt-8 text-center text-xs text-ink-soft/70">
+      <p className="mt-8 text-center text-sm text-ink-soft">
         <Link href="/terms" className="underline-offset-4 hover:text-plum hover:underline">
           Terms of Sale
         </Link>
@@ -157,8 +156,8 @@ export default function CompliancePage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-10">
-      <h2 className="mb-3 text-base font-semibold text-plum-deep">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
+      <h2 className="mb-3 font-display text-xl font-bold">{title}</h2>
+      <div className="space-y-3 leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
         {children}
       </div>
     </div>

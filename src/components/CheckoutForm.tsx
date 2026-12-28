@@ -20,13 +20,17 @@ export default function CheckoutForm({
   errors: CheckoutErrors;
   onChange: (patch: Partial<CheckoutDetails>) => void;
 }) {
-  const err = (msg?: string) =>
-    msg ? <p className="mt-1.5 text-xs text-red-600">{msg}</p> : null;
+  const err = (field: keyof CheckoutDetails) =>
+    errors[field] ? (
+      <p id={`co-${field}-error`} className="mt-1.5 text-sm font-medium text-alert">
+        {errors[field]}
+      </p>
+    ) : null;
 
   return (
     <div className="space-y-5">
       <div>
-        <label htmlFor="co-name" className="mb-1.5 block text-xs font-medium text-ink-soft">
+        <label htmlFor="co-name" className="mb-1.5 block text-[0.9375rem] font-semibold">
           Full name
         </label>
         <input
@@ -36,14 +40,15 @@ export default function CheckoutForm({
           value={details.name}
           onChange={(e) => onChange({ name: e.target.value })}
           aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "co-name-error" : undefined}
           className="input"
           placeholder="e.g. Ahmed Al Mansoori"
         />
-        {err(errors.name)}
+        {err("name")}
       </div>
 
       <div>
-        <label htmlFor="co-emirate" className="mb-1.5 block text-xs font-medium text-ink-soft">
+        <label htmlFor="co-emirate" className="mb-1.5 block text-[0.9375rem] font-semibold">
           Emirate
         </label>
         <select
@@ -51,6 +56,7 @@ export default function CheckoutForm({
           value={details.emirate}
           onChange={(e) => onChange({ emirate: e.target.value })}
           aria-invalid={Boolean(errors.emirate)}
+          aria-describedby={errors.emirate ? "co-emirate-error" : undefined}
           className="input"
         >
           <option value="">Select an emirate…</option>
@@ -60,11 +66,11 @@ export default function CheckoutForm({
             </option>
           ))}
         </select>
-        {err(errors.emirate)}
+        {err("emirate")}
       </div>
 
       <div>
-        <label htmlFor="co-address" className="mb-1.5 block text-xs font-medium text-ink-soft">
+        <label htmlFor="co-address" className="mb-1.5 block text-[0.9375rem] font-semibold">
           Delivery address
         </label>
         <textarea
@@ -74,37 +80,39 @@ export default function CheckoutForm({
           value={details.address}
           onChange={(e) => onChange({ address: e.target.value })}
           aria-invalid={Boolean(errors.address)}
+          aria-describedby={errors.address ? "co-address-error" : undefined}
           className="input resize-none"
           placeholder="Building / villa, street, area, any landmark"
         />
-        {err(errors.address)}
+        {err("address")}
       </div>
 
       <fieldset>
-        <legend className="mb-2 block text-xs font-medium text-ink-soft">Payment method</legend>
+        <legend className="mb-2 block text-[0.9375rem] font-semibold">Payment method</legend>
         <div className="space-y-2">
-          {PAYMENT_METHODS.map((p) => {
+          {PAYMENT_METHODS.map((p, i) => {
             const active = details.payment === p.value;
             return (
               <label
                 key={p.value}
                 className={`flex cursor-pointer items-start gap-3 rounded-card border p-3.5 transition-colors ${
                   active
-                    ? "border-rosegold bg-blush"
-                    : "border-line hover:border-rosegold-soft"
+                    ? "border-navy bg-wash"
+                    : "border-line hover:border-navy"
                 }`}
               >
                 <input
+                  id={i === 0 ? "co-payment" : undefined}
                   type="radio"
                   name="payment"
                   value={p.value}
                   checked={active}
                   onChange={() => onChange({ payment: p.value })}
-                  className="mt-0.5 h-4 w-4 accent-[var(--color-plum)]"
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-navy"
                 />
                 <span>
-                  <span className="block text-sm font-semibold text-ink">{p.value}</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
+                  <span className="block font-semibold">{p.value}</span>
+                  <span className="mt-0.5 block text-sm text-ink-soft">
                     {p.hint}
                   </span>
                 </span>
@@ -112,12 +120,12 @@ export default function CheckoutForm({
             );
           })}
         </div>
-        {err(errors.payment)}
+        {err("payment")}
       </fieldset>
 
-      <p className="text-[0.7rem] leading-relaxed text-ink-soft">
+      <p className="text-sm text-ink-soft">
         These details are added to the WhatsApp message you send us — they are not
-        submitted to this website or stored on our servers.
+        stored on our servers. This browser remembers them for your next order.
       </p>
     </div>
   );

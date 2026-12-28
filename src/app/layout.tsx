@@ -1,41 +1,29 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Bodoni_Moda } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import AddedToast from "@/components/AddedToast";
+import { SITE_URL } from "@/lib/constants";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AgeGate from "@/components/AgeGate";
 import CartDrawer from "@/components/CartDrawer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const display = Red_Hat_Display({ variable: "--font-red-hat-display", subsets: ["latin"], display: "swap" });
+const text = Red_Hat_Text({ variable: "--font-red-hat-text", subsets: ["latin"], display: "swap" });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+export const viewport: Viewport = { themeColor: "#14233f" };
 
 export const metadata: Metadata = {
-  title: "Khaleej Peptides — Premium Research Peptides · UAE",
+  metadataBase: new URL(SITE_URL),
+  title: "Khaleej Peptides | Research Peptides in the UAE",
   description:
     "Premium research-grade peptides, third-party tested to a minimum 99% purity. Pens & vials with fast delivery across the UAE.",
   openGraph: {
-    title: "Khaleej Peptides — Premium Research Peptides · UAE",
+    title: "Khaleej Peptides | Research Peptides in the UAE",
     description:
       "Premium research-grade peptides, third-party tested to a minimum 99% purity.",
     type: "website",
@@ -46,7 +34,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${bodoni.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         {/* Google tag (gtag.js) — Google Ads AW-18299175469 (site-wide, once per page) */}
         <Script
@@ -63,18 +51,12 @@ export default function RootLayout({
         </Script>
         <StoreProvider>
           <AgeGate />
-          {/* Research-Use-Only notice — visible above the fold on every page */}
-          <p
-            role="note"
-            className="bg-plum-deep px-4 py-1.5 text-center text-[0.68rem] font-medium leading-snug text-white"
-          >
-            Research Use Only — for laboratory research use, not for human consumption. Not
-            evaluated by any regulatory authority.
-          </p>
+          <AnnouncementBar />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
+          <AddedToast />
           <WhatsAppFAB />
         </StoreProvider>
       </body>

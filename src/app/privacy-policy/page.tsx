@@ -9,15 +9,14 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="eyebrow mb-4 text-rosegold-deep">Legal</p>
-      <h1 className="font-display text-4xl font-semibold leading-tight text-plum-deep">
+      <h1 className="h-page">
         Privacy Notice
       </h1>
       <p className="mt-3 border-b border-line pb-8 text-sm text-ink-soft">
         Last updated 13 June 2026
       </p>
 
-      <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+      <p className="mt-8 leading-relaxed text-ink-soft">
         We collect the minimum needed to ship an order and answer a research question. We don&apos;t
         sell your data.
       </p>
@@ -63,7 +62,7 @@ export default function PrivacyPolicyPage() {
           where the legal retention period has elapsed. Write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>
@@ -72,12 +71,12 @@ export default function PrivacyPolicyPage() {
       </Section>
 
       <div className="surface-card mt-10 p-6">
-        <h2 className="mb-3 text-base font-semibold text-plum-deep">Contact</h2>
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <h2 className="mb-3 font-display text-xl font-bold">Contact</h2>
+        <p className="leading-relaxed text-ink-soft">
           For any question about how your data is handled, write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>
@@ -85,7 +84,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </div>
 
-      <p className="mt-8 text-center text-xs text-ink-soft/70">
+      <p className="mt-8 text-center text-sm text-ink-soft">
         <Link href="/terms" className="underline-offset-4 hover:text-plum hover:underline">
           Terms of Sale
         </Link>
@@ -105,8 +104,8 @@ export default function PrivacyPolicyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-10">
-      <h2 className="mb-3 text-base font-semibold text-plum-deep">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
+      <h2 className="mb-3 font-display text-xl font-bold">{title}</h2>
+      <div className="space-y-3 leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
         {children}
       </div>
     </div>

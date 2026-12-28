@@ -1,46 +1,67 @@
-import { StarIcon, UserIcon, CheckIcon } from "./icons";
-import type { Review } from "@/lib/reviews";
+import Link from "next/link";
+import { getProduct } from "@/lib/products";
+import { reviewerName, summarise, type Review } from "@/lib/reviews";
+import { StarIcon } from "./icons";
 
-export function Stars({ rating, className = "" }: { rating: number; className?: string }) {
+export function Stars({ rating, size = 16 }: { rating: number; size?: number }) {
   return (
-    <div className={`flex items-center gap-0.5 ${className}`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <StarIcon key={i} width={13} height={13} className={i < rating ? "" : "opacity-30"} />
+    <span className="flex items-center gap-0.5" role="img" aria-label={`${rating.toFixed(1).replace(".0", "")} out of 5 stars`}>
+      {[0, 1, 2, 3, 4].map((n) => (
+        <span key={n} className="relative">
+          <StarIcon width={size} height={size} className="text-line" />
+          <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${Math.min(1, Math.max(0, rating - n)) * 100}%` }}>
+            <StarIcon width={size} height={size} className="text-gold" />
+          </span>
+        </span>
       ))}
-    </div>
+    </span>
   );
 }
 
-export function formatReviewDate(date?: string): string | null {
-  if (!date) return null;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return null;
+function formatReviewDate(date?: string): string | null {
+  const parsed = date ? new Date(`${date}T00:00:00Z`) : null;
+  if (!parsed || Number.isNaN(parsed.getTime())) return null;
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(parsed);
 }
 
-/** One "notebook entry" style review card. */
-export default function ReviewCard({ review, entryNumber, tint }: { review: Review; entryNumber: number; tint?: boolean }) {
-  const formattedDate = formatReviewDate(review.date);
+export default function ReviewCard({ review, showProduct = true }: { review: Review; showProduct?: boolean }) {
+  const product = showProduct && review.productIds?.[0] ? getProduct(review.productIds[0]) : undefined;
   return (
-    <div className={`h-full rounded-card border border-line p-5 ${tint ? "bg-blush-deep/60" : "bg-white"}`}>
-      <div className="flex items-center justify-between">
-        <span className="mono text-[0.6rem] uppercase tracking-[0.08em] text-rosegold-deep">
-          Entry / {String(entryNumber).padStart(3, "0")}
-        </span>
-        <Stars rating={review.rating} className="text-rosegold-deep" />
-      </div>
-      <p className="mt-3 text-[0.83rem] leading-relaxed text-ink">{review.text}</p>
-      <div className="mono mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[0.62rem] text-ink-soft">
-        <span className="flex items-center gap-1.5">
-          <UserIcon width={12} height={12} />
-          {review.name}
-          <span className="flex items-center gap-0.5 text-instock">
-            <CheckIcon width={10} height={10} />
-            Verified Buyer
-          </span>
-        </span>
-        {formattedDate && <span>{formattedDate}</span>}
-      </div>
+    <article className="surface-card flex h-full flex-col p-5">
+      <Stars rating={review.rating} />
+      <p className="mt-3 leading-relaxed">{review.text}</p>
+      <p className="mt-auto pt-4 text-sm text-ink-soft">
+        <span className="font-semibold text-ink">{reviewerName(review)}</span>
+        {formatReviewDate(review.date) && <>, {formatReviewDate(review.date)}</>}
+        {product && (
+          <Link href={`/shop/${product.id}`} className="mt-1 block w-fit py-1 underline underline-offset-4 hover:text-ink">
+            {product.name}
+          </Link>
+        )}
+      </p>
+    </article>
+  );
+}
+
+/** Average and star spread, always worked out from the reviews passed in. */
+export function RatingSummary({ reviews }: { reviews: Review[] }) {
+  const { count, average, spread } = summarise(reviews);
+  return (
+    <div>
+      <p className="font-display text-5xl font-bold tracking-tight">{average.toFixed(1)}</p>
+      <div className="mt-2"><Stars rating={average} size={20} /></div>
+      <p className="mt-2 text-ink-soft">Based on {count} {count === 1 ? "review" : "reviews"}</p>
+      <ul className="mt-5 space-y-2">
+        {spread.map((s) => (
+          <li key={s.stars} className="flex items-center gap-3 text-sm">
+            <span className="w-12 shrink-0">{s.stars} star</span>
+            <span className="h-2 flex-1 overflow-hidden rounded-full bg-line">
+              <span className="block h-full rounded-full bg-gold" style={{ width: `${(s.count / count) * 100}%` }} />
+            </span>
+            <span className="w-6 shrink-0 text-right text-ink-soft">{s.count}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

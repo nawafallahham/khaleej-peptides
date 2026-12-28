@@ -1,82 +1,75 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
-import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "@/lib/constants";
-import { WhatsAppIcon, GlobeIcon } from "./icons";
+import { SUPPORT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/constants";
+import { LogoOnNavy } from "./Logo";
+
+const COLUMNS = [
+  {
+    title: "Shop",
+    links: [
+      ["/shop", "All products"],
+      ["/shop?format=pen", "Pens"],
+      ["/shop?format=vial", "Vials"],
+      ["/reviews", "Customer reviews"],
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      ["/coa", "Lab results (COAs)"],
+      ["/calculator", "Concentration calculator"],
+      ["/faq", "FAQ"],
+      ["/about", "About us"],
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      ["/contact", "Contact us"],
+      ["/delivery", "Delivery and returns"],
+      ["/terms", "Terms of sale"],
+      ["/privacy-policy", "Privacy notice"],
+      ["/compliance", "Research use policy"],
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-blush/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
-        <div className="md:col-span-1">
-          <Logo size={24} />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-            Premium research-grade peptides, third-party tested to a minimum 99% purity, with
-            fast discreet delivery across the UAE.
+    <footer className="on-navy bg-navy text-[#c5cddd]">
+      <div className="shell grid gap-x-8 gap-y-10 py-14 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div>
+          <LogoOnNavy />
+          <p className="mt-5 max-w-xs">Research-grade peptides in pens and vials, supplied across the United Arab Emirates.</p>
+          <p className="mt-5 flex flex-col items-start">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center font-semibold text-white hover:underline">
+              WhatsApp {WHATSAPP_DISPLAY}
+            </a>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="flex min-h-9 items-center hover:text-white hover:underline">{SUPPORT_EMAIL}</a>
           </p>
         </div>
-
-        <div>
-          <h4 className="eyebrow text-plum-deep">Explore</h4>
-          <ul className="mt-4 space-y-2.5">
-            <li><Link href="/shop" className="text-sm text-ink-soft hover:text-plum">Shop All</Link></li>
-            <li><Link href="/about" className="text-sm text-ink-soft hover:text-plum">About &amp; Research Use</Link></li>
-            <li><Link href="/reviews" className="text-sm text-ink-soft hover:text-plum">Customer Reviews</Link></li>
-            <li><Link href="/coa" className="text-sm text-ink-soft hover:text-plum">COA Library</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="eyebrow text-plum-deep">Order & Enquiries</h4>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-plum hover:text-rosegold-deep"
-          >
-            <WhatsAppIcon width={18} height={18} />
-            {WHATSAPP_DISPLAY}
-          </a>
-          <p className="mt-3 flex items-center gap-2 text-sm text-ink-soft">
-            <GlobeIcon width={16} height={16} />
-            Fast delivery · UAE
-          </p>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:contents">
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2 className="mb-2 font-semibold text-white">{c.title}</h2>
+              <ul>
+                {c.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="flex min-h-10 items-center hover:text-white hover:underline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
-
-      <div className="border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <p className="rounded-card bg-white/70 px-4 py-3 text-center text-[0.7rem] leading-relaxed text-ink-soft">
-            <strong className="text-ink">For Laboratory Research Use Only</strong> — All Khaleej
-            Peptides products are intended for in vitro laboratory research and are not for human
-            consumption, therapeutic, diagnostic, or veterinary use.
+      <div className="border-t border-navy-line">
+        <div className="shell pb-24 pt-6 text-sm sm:pb-8">
+          <p className="max-w-4xl leading-relaxed">
+            <strong className="text-white">For laboratory research use only.</strong> All products are intended for in
+            vitro laboratory research. They are not for human consumption or for therapeutic, diagnostic or veterinary
+            use, and have not been evaluated by any regulatory authority.
           </p>
-          <p className="mt-2 text-center text-[0.7rem] leading-relaxed text-ink-soft">
-            Shipped from the United Arab Emirates.
-          </p>
-          <p className="mt-4 text-center text-xs text-ink-soft/70">
-            © {new Date().getFullYear()} Khaleej Peptides · Premium Research Peptides · UAE.
-            {" · "}
-            <Link
-              href="/privacy-policy"
-              className="underline-offset-4 hover:text-plum hover:underline"
-            >
-              Privacy Notice
-            </Link>
-            {" · "}
-            <Link
-              href="/terms"
-              className="underline-offset-4 hover:text-plum hover:underline"
-            >
-              Terms of Sale
-            </Link>
-            {" · "}
-            <Link
-              href="/compliance"
-              className="underline-offset-4 hover:text-plum hover:underline"
-            >
-              Compliance
-            </Link>
-          </p>
+          <p className="mt-4">© {new Date().getFullYear()} Khaleej Peptides, United Arab Emirates</p>
         </div>
       </div>
     </footer>

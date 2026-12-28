@@ -54,7 +54,7 @@ export interface Variant {
   /** total mg for sorting / syringe calc hint */
   mg: number;
   price: number; // AED
-  /** optional real product photo for this dose (path under /public). Falls back to vector pen if missing. */
+  /** optional real product photo for this dose (path under /public). Falls back to the product's cover photo. */
   image?: string;
   /** optional explicit SKU for the merchant feed. Falls back to `${product.id}-${slugify(label)}`. */
   sku?: string;
@@ -85,7 +85,7 @@ export interface Product {
   molecular: Molecular;
   purity: string;
   featured?: boolean;
-  /** optional real product photos (paths under /public). Falls back to vector pen if absent/missing. */
+  /** optional real product photos (paths under /public). */
   images?: string[];
 }
 
@@ -114,7 +114,8 @@ export const PRODUCTS: Product[] = [
       { label: "20 mg", mg: 20, price: 900, image: "/products/retatrutide-20mg.png" },
       { label: "30 mg", mg: 30, price: 1100, image: "/products/retatrutide-30mg.png" },
       { label: "40 mg", mg: 40, price: 1250, image: "/products/retatrutide-40mg.png" },
-      { label: "50 mg", mg: 50, price: 1400, image: "/products/retatrutide-50mg.png" },
+      // No 50 mg photo exists yet: add `image: "/products/retatrutide-50mg.png"` once it does.
+      { label: "50 mg", mg: 50, price: 1400 },
       { label: "60 mg", mg: 60, price: 1500, image: "/products/retatrutide-60mg.png" },
     ],
     molecular: { formula: "C221H342N46O68", weight: "4731.3 g/mol", cas: "2381089-83-2" },
@@ -614,4 +615,42 @@ export function fromPrice(p: Product): number {
 
 export function formatPrice(aed: number): string {
   return `${aed.toLocaleString("en-US")} AED`;
+}
+
+/** "99%+" and "99.4%" both read as a minimum: "≥ 99%", "≥ 99.4%". */
+export function minPurity(p: Product): string {
+  return `≥ ${p.purity.replace("+", "")}`;
+}
+
+export const FORM_LABEL: Record<Form, { one: string; many: string }> = {
+  pen: { one: "Pen", many: "Pens" },
+  vial: { one: "Vial", many: "Vials" },
+};
+
+export function formatLabel(p: Product): string {
+  return p.form === "vial" ? "Lyophilised vial" : "Pre-filled pen";
+}
+
+/** Photo that represents a product where no size has been chosen. */
+export function coverImage(p: Product): string | undefined {
+  return p.variants.find((v) => v.image)?.image ?? p.images?.[0];
+}
+
+/** The same compound in the other format, when both are sold. */
+export function otherFormat(p: Product): Product | undefined {
+  // The Reta pen keeps its short id because the ad feed and old links use it.
+  const penId = (id: string) => (id === "retatrutide-vial" ? "rt-10" : id.replace(/-vial$/, ""));
+  return PRODUCTS.find((o) => o.form !== p.form && penId(o.id) === penId(p.id));
+}
+
+/** Free-text match over names, blends, CAS numbers and the compound names printed on the pack. */
+export function searchProducts(query: string): Product[] {
+  const words = query.toLowerCase().split(/[\s+]+/).filter(Boolean);
+  if (!words.length) return [];
+  return PRODUCTS.filter((p) => {
+    const hay = [p.id, p.name, p.subtitle, p.summary, p.form, p.molecular.cas, ...p.variants.map((v) => v.image)]
+      .join(" ")
+      .toLowerCase();
+    return words.every((w) => hay.includes(w) || hay.replace(/[-\s]/g, "").includes(w.replace(/-/g, "")));
+  });
 }

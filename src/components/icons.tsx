@@ -144,3 +144,36 @@ export const StarIcon = (p: P) => (
     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.8z" />
   </svg>
 );
+
+export const MenuIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+
+export const DocIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z" />
+    <path d="M14 3v4.5h4.5M9 12.5h6M9 16h4" />
+  </svg>
+);
+
+export const CardIcon = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2" />
+    <path d="M3 10h18M7 15h3" />
+  </svg>
+);
+
+export const SnowIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
+  </svg>
+);
+
+export const MailIcon = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3" y="5.5" width="18" height="13" rx="2" />
+    <path d="m4 7 8 6 8-6" />
+  </svg>
+);

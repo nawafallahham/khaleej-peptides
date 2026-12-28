@@ -10,15 +10,14 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="eyebrow mb-4 text-rosegold-deep">Legal</p>
-      <h1 className="font-display text-4xl font-semibold leading-tight text-plum-deep">
+      <h1 className="h-page">
         Terms of Sale
       </h1>
       <p className="mt-3 border-b border-line pb-8 text-sm text-ink-soft">
         Last updated 13 June 2026
       </p>
 
-      <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+      <p className="mt-8 leading-relaxed text-ink-soft">
         Plain-language terms governing the use of khaleejpeptides.com and the purchase of
         catalogue items.
       </p>
@@ -51,7 +50,7 @@ export default function TermsPage() {
       <Section title="4. Research Use Only">
         <p>
           All products are sold for laboratory research use only. See the full{" "}
-          <Link href="/compliance" className="text-rosegold-deep underline-offset-4 hover:underline">
+          <Link href="/compliance" className="link">
             Compliance
           </Link>{" "}
           page. By placing an order you agree not to use, re-sell, or relabel products in any
@@ -88,7 +87,7 @@ export default function TermsPage() {
           login details and all activity under it. Tell us at{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>{" "}
@@ -115,14 +114,15 @@ export default function TermsPage() {
 
       <Section title="9. Shipping and Risk">
         <p>
-          Title and risk transfer on delivery to the address on the order. See the Shipping page
+          Title and risk transfer on delivery to the address on the order. See the{" "}
+          <Link href="/delivery" className="link">Delivery page</Link>
           for courier, packaging, and timing detail.
         </p>
       </Section>
 
       <Section title="10. Returns and Refunds">
         <p>
-          For full details, see our Returns &amp; Refunds policy. In summary: approved returns
+          See also our <Link href="/delivery" className="link">Delivery and returns</Link> page. Approved returns
           must be unopened, unused, in original packaging, and requested within 48 hours of
           delivery. Refunds are issued to your original payment method within 5–10 business days
           of approval. Shipping fees are non-refundable unless the return is due to our error.
@@ -177,12 +177,12 @@ export default function TermsPage() {
       </Section>
 
       <div className="surface-card mt-10 p-6">
-        <h2 className="mb-3 text-base font-semibold text-plum-deep">Questions</h2>
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <h2 className="mb-3 font-display text-xl font-bold">Questions</h2>
+        <p className="leading-relaxed text-ink-soft">
           Questions on these terms? Write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
-            className="text-rosegold-deep underline-offset-4 hover:underline"
+            className="link"
           >
             support@khaleejpeptides.com
           </a>
@@ -191,7 +191,7 @@ export default function TermsPage() {
         </p>
       </div>
 
-      <p className="mt-8 text-center text-xs text-ink-soft/70">
+      <p className="mt-8 text-center text-sm text-ink-soft">
         <Link href="/privacy-policy" className="underline-offset-4 hover:text-plum hover:underline">
           Privacy Notice
         </Link>
@@ -211,8 +211,8 @@ export default function TermsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-10">
-      <h2 className="mb-3 text-base font-semibold text-plum-deep">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
+      <h2 className="mb-3 font-display text-xl font-bold">{title}</h2>
+      <div className="space-y-3 leading-relaxed text-ink-soft [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-2">
         {children}
       </div>
     </div>

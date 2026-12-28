@@ -1,36 +1,36 @@
 import type { Metadata } from "next";
 import { REVIEWS } from "@/lib/reviews";
-import ReviewCard from "@/components/ReviewCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import ReviewCard, { RatingSummary } from "@/components/ReviewCard";
 import WriteReview from "@/components/WriteReview";
 
 export const metadata: Metadata = {
   title: "Customer Reviews | Khaleej Peptides",
-  description: "Verified customer feedback on ordering, communication, and delivery from Khaleej Peptides.",
+  description: "Customer feedback on ordering, communication, and delivery from Khaleej Peptides.",
 };
 
 export default function ReviewsPage() {
   const newestFirst = [...REVIEWS].reverse();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <span className="eyebrow text-rosegold-deep">Field Notes &nbsp;/&nbsp; Verified Feedback</span>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-5xl text-ink sm:text-6xl">All Reviews</h1>
-        <WriteReview />
-      </div>
-      <p className="mono mt-3 text-xs uppercase tracking-[0.08em] text-ink-soft">
-        {REVIEWS.length} verified {REVIEWS.length === 1 ? "entry" : "entries"} on file
-      </p>
-
-      {newestFirst.length === 0 ? (
-        <p className="surface-card mt-10 p-10 text-center text-sm text-ink-soft">No reviews yet.</p>
-      ) : (
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {newestFirst.map((r, i) => (
-            <ReviewCard key={r.id} review={r} entryNumber={i + 1} tint={i % 3 === 0} />
-          ))}
+    <div className="shell pb-20">
+      <Breadcrumbs trail={[]} here="Reviews" />
+      <h1 className="h-page mt-1">Customer reviews</h1>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[17rem_1fr]">
+        <div>
+          <div className="lg:sticky lg:top-28">
+            {REVIEWS.length > 0 && <RatingSummary reviews={REVIEWS} />}
+            <div className="mt-6"><WriteReview /></div>
+          </div>
         </div>
-      )}
+        {newestFirst.length === 0 ? (
+          <p className="text-ink-soft">No reviews yet. Be the first to write one.</p>
+        ) : (
+          <div className="grid content-start gap-4 md:grid-cols-2">
+            {newestFirst.map((r) => <ReviewCard key={r.id} review={r} />)}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
