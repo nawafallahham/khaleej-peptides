@@ -1,33 +1,45 @@
-import Image from "next/image";
+import { useId } from "react";
 
-/** Gold eagle on its own. Decorative, so hidden from screen readers. */
-export function DnaMark({ size = 30, className = "" }: { size?: number; className?: string }) {
+// Vector redraw of the official artwork, so the mark stays sharp at any size.
+const EAGLE =
+  "M57 57C85 56 110 38 170 38C235 38 300 50 316 86C338 86 355 102 355 126C352 138 347 146 339 153C336 146 328 138 312 136C265 133 215 155 177 190C190 165 225 120 295 118C312 117 325 120 333 124C335 110 325 98 302 99C285 62 235 52 185 52C150 52 125 56 108 64C118 66 130 67 139 71C100 78 60 105 29 137C35 115 60 85 91 72C78 71 66 66 57 57ZM218 75C235 80 255 84 277 88C270 96 262 100 255 102C240 100 225 92 218 75Z";
+const KHALEEJ =
+  "M0 0L13 0L13 24L47 0L68 0L32 26L70 56L50 56L22 33L13 40L13 56L0 56ZM84 0L97 0L97 22L140 22L140 0L153 0L153 56L140 56L140 34L97 34L97 56L84 56ZM170 56L202 0L219 0L253 56L237 56L230 44L193 44L186 56ZM210.5 13L222.5 32L199.5 32ZM266 0L279 0L279 44L325 44L319 56L266 56ZM333 0L393 0L387 12L346 12L346 23L383 23L378 34L346 34L346 44L392 44L386 56L333 56ZM406 0L466 0L460 12L419 12L419 23L456 23L451 34L419 34L419 44L465 44L459 56L406 56ZM485 0H499V48C499 64 489 72 471 72L473 61C481 61 485 57 485 48Z";
+const PEPTIDES =
+  "M113.5 107V82H132Q134.4 82 136.2 83Q138.1 84.1 139.1 85.9Q140.1 87.8 140.1 90.2Q140.1 92.6 139 94.5Q138 96.4 136.2 97.4Q134.3 98.5 131.9 98.5H119.3V107ZM119.3 93.7H130.2Q132.1 93.7 133.2 92.8Q134.2 91.9 134.2 90.2Q134.2 89.1 133.7 88.4Q133.3 87.6 132.4 87.2Q131.5 86.7 130.2 86.7H119.3ZM151.1 107V82H176.5V86.7H156.9V91.9H174.3V96.6H156.9V102.2H176.8V107ZM189 107V82H207.5Q210 82 211.8 83Q213.6 84.1 214.6 85.9Q215.6 87.8 215.6 90.2Q215.6 92.6 214.6 94.5Q213.6 96.4 211.7 97.4Q209.9 98.5 207.4 98.5H194.8V107ZM194.8 93.7H205.8Q207.7 93.7 208.7 92.8Q209.7 91.9 209.7 90.2Q209.7 89.1 209.3 88.4Q208.8 87.6 207.9 87.2Q207.1 86.7 205.8 86.7H194.8ZM235.2 107V87H224.1V82H252.1V87H241V107ZM262.9 107V82H268.7V107ZM282 107V82H295.5Q300.1 82 303.4 83.4Q306.7 84.8 308.5 87.6Q310.2 90.4 310.2 94.5Q310.2 98.5 308.5 101.3Q306.7 104.1 303.4 105.6Q300.1 107 295.5 107ZM287.9 102.2H295.2Q297.1 102.2 298.8 101.8Q300.4 101.3 301.6 100.4Q302.9 99.5 303.5 98.1Q304.2 96.7 304.2 94.9V94.1Q304.2 92.2 303.5 90.9Q302.9 89.5 301.6 88.6Q300.4 87.7 298.8 87.2Q297.1 86.7 295.2 86.7H287.9ZM322.5 107V82H347.9V86.7H328.3V91.9H345.7V96.6H328.3V102.2H348.2V107ZM372.8 107.4Q369.9 107.4 367.4 107.1Q364.9 106.7 363 105.8Q361.1 104.9 360.1 103.3Q359 101.7 359 99.2Q359 99.1 359 99Q359 98.9 359 98.8H364.8Q364.8 99 364.8 99.2Q364.7 99.4 364.7 99.6Q364.7 100.7 365.7 101.4Q366.7 102.1 368.4 102.5Q370.2 102.8 372.6 102.8Q373.6 102.8 374.7 102.7Q375.7 102.6 376.7 102.4Q377.6 102.3 378.4 101.9Q379.2 101.6 379.6 101.2Q380.1 100.7 380.1 100Q380.1 99.1 379.2 98.6Q378.3 98 376.9 97.7Q375.4 97.3 373.6 97.1Q371.8 96.8 369.9 96.5Q367.9 96.2 366.1 95.7Q364.3 95.1 362.8 94.3Q361.4 93.5 360.5 92.1Q359.7 90.8 359.7 88.8Q359.7 87.1 360.6 85.7Q361.4 84.3 363.1 83.4Q364.8 82.5 367.2 82Q369.6 81.5 372.6 81.5Q375.7 81.5 378.1 82Q380.4 82.5 382 83.5Q383.6 84.4 384.3 85.8Q385.1 87.1 385.1 88.8V89.4H379.4V88.9Q379.4 88.1 378.6 87.5Q377.7 86.9 376.3 86.5Q374.8 86.2 373 86.2Q370.4 86.2 368.8 86.5Q367.2 86.8 366.5 87.3Q365.7 87.9 365.7 88.6Q365.7 89.4 366.6 89.9Q367.4 90.4 368.9 90.7Q370.3 91 372.1 91.2Q374 91.5 375.9 91.8Q377.8 92.1 379.7 92.6Q381.5 93.1 382.9 94Q384.4 94.9 385.2 96.2Q386.1 97.5 386.1 99.4Q386.1 102.3 384.4 104.1Q382.7 105.9 379.7 106.6Q376.7 107.4 372.8 107.4ZM0 93H92V97H0ZM406 93H498V97H406Z";
+
+function Gold({ id }: { id: string }) {
   return (
-    <Image
-      src="/khaleej-eagle.png"
-      alt=""
-      width={167}
-      height={93}
-      unoptimized
-      className={className}
-      style={{ height: size, width: "auto" }}
-    />
+    <linearGradient id={id} x1="0" x2="1">
+      <stop stopColor="#e2b45c" />
+      <stop offset=".5" stopColor="#c8953c" />
+      <stop offset="1" stopColor="#e2b45c" />
+    </linearGradient>
   );
 }
 
-/** Horizontal lockup for navy backgrounds: the eagle beside the real wordmark. */
-export function LogoOnNavy() {
+/** Gold eagle on its own. Decorative, so hidden from screen readers. */
+export function DnaMark({ size = 30, className }: { size?: number; className?: string }) {
+  const id = useId();
   return (
-    <span className="flex items-center gap-2">
-      <DnaMark size={30} />
-      <Image
-        src="/khaleej-wordmark-light.png"
-        alt="Khaleej Peptides"
-        width={280}
-        height={64}
-        unoptimized
-        className="h-[27px] w-auto max-[359px]:h-[21px] sm:h-[30px]"
-      />
-    </span>
+    <svg aria-hidden viewBox="28 37 328 155" height={size} width={(size * 328) / 155} className={className}>
+      <Gold id={id} />
+      <path fill={`url(#${id})`} d={EAGLE} />
+    </svg>
+  );
+}
+
+/** Horizontal lockup for navy backgrounds. */
+export function LogoOnNavy({ className = "h-9 w-auto max-[389px]:h-8 max-[349px]:h-[26px] lg:h-11" }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg role="img" aria-label="Khaleej Peptides" viewBox="-5 -10 735 126" className={className}>
+      <Gold id={id} />
+      <path fill={`url(#${id})`} transform="translate(-22 -32) scale(.62)" d={EAGLE} />
+      <g transform="translate(230 0)">
+        <path fill="#fff" fillRule="evenodd" d={KHALEEJ} />
+        <path fill="#e2b45c" d={PEPTIDES} />
+      </g>
+    </svg>
   );
 }

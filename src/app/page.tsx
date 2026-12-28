@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/products";
+import { FORM_LABEL, PRODUCTS, formatPrice, fromPrice, type Form } from "@/lib/products";
 import { FAQ } from "@/lib/faq";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/constants";
 import Accordion from "@/components/Accordion";
 import { HomeCatalogue } from "@/components/Catalogue";
 import CoaSpotlight from "@/components/CoaSpotlight";
-import { ProductPhoto } from "@/components/ProductPhoto";
+import Deals from "@/components/Deals";
+import { ProductCutout } from "@/components/ProductPhoto";
 import Reviews from "@/components/Reviews";
 import { CardIcon, CheckIcon, FlaskIcon, SnowIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
 
@@ -17,67 +18,100 @@ const PROMISES = [
 ];
 
 const HERO_VIALS = [
-  { id: "retatrutide-vial", src: "/products/retatrutide-vial-60mg.png", label: "GLP3 Reta vial" },
-  { id: "klow-vial", src: "/products/klow-vial-80mg.png", label: "KLOW vial" },
-  { id: "ghk-cu-vial", src: "/products/ghk-cu-vial-100mg.png", label: "GHK-Cu vial" },
+  { id: "klow-vial", src: "/products/klow-vial-80mg.png", label: "KLOW vial", place: "left-[12%] top-[14%] w-[22%] -rotate-6" },
+  { id: "ghk-cu-vial", src: "/products/ghk-cu-vial-100mg.png", label: "GHK-Cu vial", place: "right-[10%] top-[8%] w-[22%] rotate-6" },
+  { id: "retatrutide-vial", src: "/products/retatrutide-vial-60mg.png", label: "GLP3 Reta vial", place: "left-[37%] top-0 w-[27%]" },
+];
+
+const FORMATS: { form: Form; tone: string; art: React.ReactNode }[] = [
+  {
+    form: "pen",
+    tone: "bg-navy text-white",
+    art: (
+      <ProductCutout src="/products/retatrutide-60mg.png" alt="" form="pen" sizes="560px" className="absolute -right-[14%] top-[34%] h-auto w-[85%] max-w-none -rotate-[24deg] brightness-110" />
+    ),
+  },
+  {
+    form: "vial",
+    tone: "bg-[#dfe6f0] text-ink",
+    art: (
+      <>
+        <ProductCutout src="/products/mots-c-vial-40mg.png" alt="" form="vial" sizes="160px" className="absolute right-[27%] top-[16%] h-[92%] w-auto -rotate-6" />
+        <ProductCutout src="/products/retatrutide-vial-60mg.png" alt="" form="vial" sizes="160px" className="absolute right-[6%] top-[9%] h-[104%] w-auto rotate-3" />
+      </>
+    ),
+  },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="shell grid items-center gap-x-14 gap-y-7 pb-10 pt-7 sm:pt-12 lg:grid-cols-[1fr_1.15fr] lg:pb-16 lg:pt-14">
-        <div className="contents lg:block">
-          <div>
-            <h1 className="font-display text-[clamp(2.15rem,1.3rem+3.6vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.03em]">
-              Lab-tested research peptides, delivered across the UAE
-            </h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft lg:mt-6">
-              {PRODUCTS.length} pens and vials, each tested to 99% purity or higher. Order in a few taps and we confirm on WhatsApp.
-            </p>
+      <section className="overflow-hidden bg-[radial-gradient(circle_at_75%_35%,#ffdf94,#f3b53f_62%)]">
+        <div className="shell grid items-center gap-x-6 pb-9 pt-8 lg:min-h-[35rem] lg:grid-cols-[1fr_1.12fr] lg:py-10">
+          <div className="contents lg:block">
+            <div>
+              <h1 className="font-display text-[clamp(2.2rem,1.2rem+3.3vw,3.9rem)] font-black leading-[0.98] tracking-[-0.035em] text-navy-deep [font-stretch:125%]">
+                Lab-tested research peptides <span className="whitespace-nowrap">from {formatPrice(Math.min(...PRODUCTS.map(fromPrice)))}</span>
+              </h1>
+              <p className="mt-4 max-w-md text-lg font-medium text-navy lg:mt-5">
+                99% purity or higher. Dispatched in 24 hours across the UAE. Pay by card when it arrives.
+              </p>
+            </div>
+            <div className="order-last flex flex-col gap-2.5 sm:flex-row lg:mt-8">
+              <Link href="#catalogue" className="btn-navy min-h-14 px-9 text-lg">Shop now</Link>
+              <Link href="#deals" className="btn-ghost min-h-14 border-transparent px-7 text-lg">Best value sizes</Link>
+            </div>
           </div>
-          <div className="order-last flex flex-col gap-2.5 sm:flex-row lg:mt-8">
-            <Link href="/shop" className="btn-primary px-8">Shop all products</Link>
-            <Link href="/coa" className="btn-ghost px-8">See lab results</Link>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <Link href="/shop/ss-31" aria-label="SS-31 pen" className="col-span-3">
-            <ProductPhoto
-              src="/products/ss-31-50mg.png"
-              alt="Khaleej Peptides SS-31 50 mg pen beside its box on marble"
-              form="pen"
-              preload
-              sizes="(min-width: 1280px) 660px, (min-width: 1024px) 52vw, 100vw"
-              className="aspect-[1900/828] rounded-card [&_img]:[mask-image:none]"
-            />
-          </Link>
-          {HERO_VIALS.map((v) => (
-            <Link key={v.id} href={`/shop/${v.id}`} aria-label={v.label}>
-              <ProductPhoto src={v.src} alt="" form="vial" sizes="(min-width: 1024px) 220px, 33vw" className="aspect-square rounded-card" />
+          <div className="relative mx-auto my-5 aspect-[1.32] w-full max-w-[42rem] lg:my-0">
+            {HERO_VIALS.map((v) => (
+              <Link key={v.id} href={`/shop/${v.id}`} aria-label={v.label} className={`absolute ${v.place}`}>
+                <ProductCutout src={v.src} alt="" form="vial" preload sizes="(min-width: 1024px) 210px, 32vw" className="h-auto w-full" />
+              </Link>
+            ))}
+            <Link href="/shop/ss-31" aria-label="SS-31 pen" className="absolute bottom-0 left-0 w-full">
+              <ProductCutout src="/products/ss-31-50mg.png" alt="Khaleej Peptides pen" form="pen" preload sizes="(min-width: 1024px) 680px, 100vw" className="h-auto w-full" />
             </Link>
-          ))}
+          </div>
         </div>
       </section>
 
-      <section aria-label="Why order from us" className="border-y border-line bg-wash">
-        <ul className="shell grid grid-cols-2 gap-x-6 gap-y-7 py-8 lg:grid-cols-4">
+      <section aria-label="Why order from us" className="bg-navy text-white">
+        <ul className="shell grid grid-cols-2 gap-x-6 gap-y-6 py-7 lg:grid-cols-4">
           {PROMISES.map(({ icon: Icon, title, text }) => (
             <li key={title} className="sm:flex sm:gap-4">
-              <Icon width={28} height={28} className="mb-2 shrink-0 text-gold-ink sm:mb-0" />
+              <Icon width={28} height={28} className="mb-2 shrink-0 text-gold sm:mb-0" />
               <div>
-                <p className="font-semibold">{title}</p>
-                <p className="mt-0.5 text-[0.9375rem] leading-snug text-ink-soft">{text}</p>
+                <p className="font-bold">{title}</p>
+                <p className="mt-0.5 text-[0.9375rem] leading-snug text-[#c5cddd]">{text}</p>
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="catalogue" className="shell py-14 sm:py-20">
-        <h2 className="h-section mb-4">Shop pens and vials</h2>
+      <section aria-label="Shop by format" className="shell grid gap-3 pt-8 sm:grid-cols-2 sm:gap-4 sm:pt-12">
+        {FORMATS.map((f) => {
+          const items = PRODUCTS.filter((p) => p.form === f.form);
+          return (
+            <Link key={f.form} href={`/shop?format=${f.form}`} className={`group relative flex h-44 items-center overflow-hidden rounded-card p-6 sm:h-56 sm:p-8 ${f.tone}`}>
+              <span className="relative z-10">
+                <span className="block font-display text-3xl font-black [font-stretch:125%] sm:text-4xl">{FORM_LABEL[f.form].many}</span>
+                <span className="mt-1 block font-medium">From {formatPrice(Math.min(...items.map(fromPrice)))}</span>
+                <span className="mt-4 inline-block rounded-control bg-gold px-4 py-2.5 font-bold text-navy-deep">Shop {items.length} {FORM_LABEL[f.form].many.toLowerCase()}</span>
+              </span>
+              {f.art}
+            </Link>
+          );
+        })}
+      </section>
+
+      <section id="catalogue" className="shell py-12 sm:py-16">
+        <h2 className="h-section mb-5">Shop everything</h2>
         <HomeCatalogue />
       </section>
+
+      <Deals />
 
       <section className="bg-wash">
         <div className="shell grid items-center gap-x-20 gap-y-10 py-16 sm:py-24 lg:grid-cols-[1fr_30rem]">

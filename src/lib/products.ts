@@ -654,3 +654,27 @@ export function searchProducts(query: string): Product[] {
     return words.every((w) => hay.includes(w) || hay.replace(/[-\s]/g, "").includes(w.replace(/-/g, "")));
   });
 }
+
+/** Price per mg for one size. */
+export function perMg(v: Variant): number {
+  return v.price / v.mg;
+}
+
+/** The size with the lowest price per mg, and how far below the smallest size it is. Null for single sizes. */
+export function bestValue(p: Product): { variant: Variant; saving: number } | null {
+  if (p.variants.length < 2) return null;
+  const variant = p.variants.reduce((a, b) => (perMg(b) < perMg(a) ? b : a));
+  const saving = Math.floor((1 - perMg(variant) / perMg(p.variants[0])) * 100);
+  return saving > 0 ? { variant, saving } : null;
+}
+
+/** "21.7 AED per mg" */
+export function formatPerMg(v: Variant): string {
+  const n = perMg(v);
+  return `${n.toLocaleString("en-US", { maximumFractionDigits: n < 100 ? 1 : 0 })} AED per mg`;
+}
+
+/** Background-free version of a product photo. Every file in /products has one. */
+export function cutout(src: string): string {
+  return src.replace("/products/", "/products/cut/").replace(/\.png$/, ".webp");
+}

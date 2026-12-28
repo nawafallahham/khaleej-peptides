@@ -5,18 +5,17 @@
    Gold is a fill or an accent; for text on white use gold-ink, which passes AA. */
 
 @theme {
-  --color-navy: #14233f;
-  --color-navy-deep: #0d182d;
+  --color-navy: #0f1e3d;
+  --color-navy-deep: #0b1730;
   --color-navy-line: #2b3b5a;
-  --color-gold: #d3a550;
-  --color-gold-hover: #e0b767;
+  --color-gold: #f3b53f;
+  --color-gold-hover: #ffc75a;
   --color-gold-ink: #80591a;
-  --color-gold-wash: #f8f1e2;
-  --color-ink: #14203a;
+  --color-gold-wash: #fff3d9;
+  --color-ink: #0d1933;
   --color-ink-soft: #56607a;
   --color-line: #dde1e8;
-  --color-wash: #f3f5f8;
-  --color-marble: #e6e0dc;
+  --color-wash: #f2f4f7;
   --color-instock: #1d7a4c;
   --color-alert: #b3261e;
 
@@ -38,11 +37,11 @@
   --color-cap-peach: #7b859b;
   --color-cap-rose: #a5764a;
 
-  --font-sans: var(--font-red-hat-text), system-ui, sans-serif;
-  --font-display: var(--font-red-hat-display), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
 
-  --radius-card: 12px;
-  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-control: 10px;
 }
 
 @keyframes fade-in { from { opacity: 0; } }
@@ -82,10 +81,11 @@
   @media (min-width: 40rem) { .shell { padding-inline: 1.5rem; } }
   @media (min-width: 64rem) { .shell { padding-inline: 2rem; } }
 
-  .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  .font-display { font-family: var(--font-display); font-stretch: 115%; letter-spacing: -0.015em; }
+  .price { font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-  .h-page { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
-  .h-section { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.35rem); }
+  .h-page { font-family: var(--font-display); font-weight: 800; font-stretch: 120%; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.1rem); }
+  .h-section { font-family: var(--font-display); font-weight: 800; font-stretch: 120%; letter-spacing: -0.025em; line-height: 1.08; font-size: clamp(1.55rem, 1.25rem + 1.4vw, 2.4rem); }
 
   .eyebrow { font-size: 0.875rem; font-weight: 600; }
 
@@ -93,7 +93,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     min-height: 3rem; padding: 0.65rem 1.4rem;
     border-radius: var(--radius-control); border: 1px solid transparent;
-    font-weight: 600; line-height: 1.2; text-align: center;
+    font-weight: 700; line-height: 1.2; text-align: center;
     transition: background-color 0.15s, border-color 0.15s;
   }
   .btn-primary { background: var(--color-gold); color: var(--color-navy-deep); }

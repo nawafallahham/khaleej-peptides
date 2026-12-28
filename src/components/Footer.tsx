@@ -35,7 +35,7 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="on-navy bg-navy text-[#c5cddd]">
+    <footer className="on-navy bg-navy-deep text-[#c5cddd]">
       <div className="shell grid gap-x-8 gap-y-10 py-14 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <LogoOnNavy />

@@ -35,83 +35,53 @@ function Grid({ filter, onFilter, initial }: { filter: Filter; onFilter: (f: Fil
 
   return (
     <div>
-      <div className="flex border-b border-line" role="group" aria-label="Format">
-        {FORMS.map((f) => (
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="grid w-full grid-cols-3 gap-1 rounded-control bg-wash p-1 sm:w-auto" role="group" aria-label="Format">
+          {FORMS.map((f) => (
+            <button
+              key={f ?? "all"}
+              aria-pressed={filter.form === f}
+              onClick={() => onFilter({ ...filter, form: f })}
+              className={`min-h-11 rounded-md px-5 font-bold ${filter.form === f ? "bg-navy text-white" : "text-ink-soft hover:text-ink"}`}
+            >
+              {f ? FORM_LABEL[f].many : "All"}
+            </button>
+          ))}
+        </div>
+        <p className="text-ink-soft" aria-live="polite">{list.length} {list.length === 1 ? "product" : "products"}</p>
+        <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input ml-auto w-auto font-semibold">
+          <option value="featured">Best sellers first</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="az">Name, A to Z</option>
+        </select>
+      </div>
+
+      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Research area">
+        {[null, ...AREAS].map((a) => (
           <button
-            key={f ?? "all"}
-            aria-pressed={filter.form === f}
-            onClick={() => onFilter({ ...filter, form: f })}
-            className={`-mb-px min-h-12 border-b-2 px-4 font-semibold first:pl-0 sm:px-5 ${
-              filter.form === f ? "border-navy text-ink" : "border-transparent text-ink-soft hover:text-ink"
+            key={a ?? "all"}
+            aria-pressed={filter.area === a}
+            onClick={() => onFilter({ ...filter, area: a })}
+            className={`min-h-11 shrink-0 rounded-full border-2 px-4 text-[0.9375rem] font-semibold ${
+              filter.area === a ? "border-navy bg-white text-ink" : "border-line bg-white text-ink-soft hover:border-[#aab4c5]"
             }`}
           >
-            {f ? FORM_LABEL[f].many : "All"}
+            {a ? FOCUS_META[a].title : "All areas"} <span className="font-normal">({count({ ...filter, area: a })})</span>
           </button>
         ))}
       </div>
 
-      <div className="mt-5 gap-10 lg:grid lg:grid-cols-[13.5rem_1fr]">
-        <div className="hidden lg:block">
-          <div className="sticky top-28">
-            <p className="mb-2 px-3 font-semibold">Research area</p>
-            <ul>
-              {[null, ...AREAS].map((a) => {
-                const on = filter.area === a;
-                return (
-                  <li key={a ?? "all"}>
-                    <button
-                      aria-pressed={on}
-                      onClick={() => onFilter({ ...filter, area: a })}
-                      className={`flex min-h-10 w-full items-center justify-between gap-3 rounded-control px-3 text-left text-[0.9375rem] ${
-                        on ? "bg-navy font-semibold text-white" : "text-ink-soft hover:bg-wash hover:text-ink"
-                      }`}
-                    >
-                      {a ? FOCUS_META[a].title : "All areas"}
-                      <span>{count({ ...filter, area: a })}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-
-        <div className="min-w-0">
-          <div className="mb-4 grid grid-cols-2 items-center gap-3 lg:flex lg:justify-between">
-            <p className="hidden text-ink-soft lg:block" aria-live="polite">
-              {list.length} {list.length === 1 ? "product" : "products"}
-            </p>
-            <select
-              aria-label="Research area"
-              value={filter.area ?? ""}
-              onChange={(e) => onFilter({ ...filter, area: (e.target.value || null) as Focus | null })}
-              className="input lg:hidden"
-            >
-              <option value="">All areas ({count({ ...filter, area: null })})</option>
-              {AREAS.map((a) => (
-                <option key={a} value={a}>
-                  {FOCUS_META[a].title} ({count({ ...filter, area: a })})
-                </option>
-              ))}
-            </select>
-            <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input lg:w-52">
-              <option value="featured">Best sellers first</option>
-              <option value="low">Price, low to high</option>
-              <option value="high">Price, high to low</option>
-              <option value="az">Name, A to Z</option>
-            </select>
-          </div>
-
+      <div className="mt-5">
           {list.length === 0 ? (
             <div className="rounded-card bg-wash px-6 py-14 text-center">
               <p className="font-semibold">Nothing in this area comes in that format.</p>
               <button onClick={() => onFilter(ALL)} className="btn-ghost mt-4">Show all products</button>
             </div>
           ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-              {shown.map((p, i) => (
-                // the short home list ends on a full row in both the 2 and 3 column layouts
-                <li key={p.id} className={hidden > 0 && i === shown.length - 1 ? "hidden md:block" : undefined}>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+              {shown.map((p) => (
+                <li key={p.id}>
                   <ProductCard product={p} />
                 </li>
               ))}
@@ -125,7 +95,6 @@ function Grid({ filter, onFilter, initial }: { filter: Filter; onFilter: (f: Fil
               </button>
             </div>
           )}
-        </div>
       </div>
     </div>
   );
@@ -134,7 +103,7 @@ function Grid({ filter, onFilter, initial }: { filter: Filter; onFilter: (f: Fil
 /** Catalogue on the home page: filters stay local so the URL is left alone. */
 export function HomeCatalogue() {
   const [filter, setFilter] = useState<Filter>(ALL);
-  return <Grid filter={filter} onFilter={setFilter} initial={9} />;
+  return <Grid filter={filter} onFilter={setFilter} initial={12} />;
 }
 
 /** Catalogue on /shop: filters live in the URL so they can be linked and shared. */
