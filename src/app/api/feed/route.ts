@@ -13,11 +13,17 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://khaleejpeptides.me").
 const BRAND = "Khaleej Peptides";
 const GOOGLE_CATEGORY = "Business & Industrial > Science & Laboratory > Laboratory Chemicals";
 
-// Allowlist for the Google Merchant feed: ONLY these SKU ids are advertised
-// (everything else on the website is excluded from the feed). Ids are
-// `variant.sku` when set, otherwise `${product.id}-${slugify(variant.label)}`.
-const FEED_INCLUDED_IDS = new Set<string>([
-  "rt-10", // GLP3 Reta 10 mg — Injection Pen
+// Products excluded from the Google Merchant feed. These are either
+// FDA-approved prescription drugs or unapproved GLP-1-class substances that
+// Google will refuse and that risk an account-level ban if submitted.
+const FEED_EXCLUDED_PRODUCTS = new Set<string>([
+  "rt-10",                    // Retatrutide (GLP-1/GIP/glucagon agonist)
+  "retatrutide-cagrilintide", // Blend containing retatrutide
+  "retatrutide-vial",         // Retatrutide vial
+  "tesamorelin",              // FDA-approved (Egrifta)
+  "tesamorelin-vial",         // Tesamorelin vial
+  "pt-141",                   // FDA-approved (Vyleesi / Bremelanotide)
+  "igf-1-lr3",                // Recombinant growth factor — high refusal risk
 ]);
 
 /** Escape the five XML predefined entities. */
@@ -50,16 +56,17 @@ function buildFeed(): string {
   const items: string[] = [];
 
   for (const product of PRODUCTS) {
+    if (FEED_EXCLUDED_PRODUCTS.has(product.id)) continue;
     const formLabel = product.form === "vial" ? "Vial" : "Injection Pen";
 
     for (const variant of product.variants) {
+      const image = variant.image ?? product.images?.[0];
+      if (!image) continue;
       const id = variant.sku ?? `${product.id}-${slugify(variant.label)}`;
-      // Only advertise SKUs on the allowlist; skip everything else.
-      if (!FEED_INCLUDED_IDS.has(id)) continue;
       const title = toPlainText(`${product.name} ${variant.label} — ${formLabel}`);
       const description = toPlainText(product.mechanism);
       const link = `${SITE}/shop/${product.id}`;
-      const imageLink = `${SITE}${variant.image}`;
+      const imageLink = `${SITE}${image}`;
       const price = `${variant.price.toFixed(2)} AED`;
 
       items.push(
