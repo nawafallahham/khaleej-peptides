@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import AnnouncementBar from "@/components/AnnouncementBar";
@@ -12,10 +12,10 @@ import AgeGate from "@/components/AgeGate";
 import CartDrawer from "@/components/CartDrawer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 
-const display = Red_Hat_Display({ variable: "--font-red-hat-display", subsets: ["latin"], display: "swap" });
-const text = Red_Hat_Text({ variable: "--font-red-hat-text", subsets: ["latin"], display: "swap" });
+// One variable family: normal width for reading, wide and heavy for headlines and prices.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
-export const viewport: Viewport = { themeColor: "#14233f" };
+export const viewport: Viewport = { themeColor: "#0b1730" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,7 +34,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         {/* Google tag (gtag.js) — Google Ads AW-18299175469 (site-wide, once per page) */}
         <Script

@@ -66,7 +66,7 @@ export default async function CoaPage({
             alt={`${product.name} ${product.form}`}
             form={product.form}
             sizes="(min-width: 1024px) 480px, 100vw"
-            className="aspect-[4/3] rounded-card"
+            className="aspect-square rounded-card sm:aspect-[4/3] lg:aspect-square"
           />
           <h2 className="mt-7 font-display text-2xl font-bold">Get the certificate for your batch</h2>
           <p className="mt-2 leading-relaxed text-ink-soft">

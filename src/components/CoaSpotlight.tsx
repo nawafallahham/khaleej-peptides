@@ -20,7 +20,7 @@ export default function CoaSpotlight() {
   return (
     <div>
       <div className="overflow-hidden rounded-card border border-line bg-white">
-        <ProductPhoto src={coverImage(p)} alt="" form={p.form} sizes="(min-width: 1024px) 480px, 100vw" className="aspect-[21/9]" />
+        <ProductPhoto src={coverImage(p)} alt="" form={p.form} sizes="(min-width: 1024px) 480px, 100vw" className="aspect-[2/1] [&_img]:w-[78%] [&_img]:-rotate-6" />
         <div className="p-5 sm:p-6" aria-live="polite">
           <p className="text-ink-soft">Certificate of Analysis</p>
           <h3 className="font-display text-2xl font-bold">{p.name}</h3>

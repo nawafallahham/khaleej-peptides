@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   FOCUS_META,
   FORM_LABEL,
+  bestValue,
   coverImage,
+  formatPerMg,
   formatPrice,
   minPurity,
   otherFormat,
@@ -30,9 +33,11 @@ export default function ProductDetail({ product }: { product: Product }) {
   const area = FOCUS_META[product.focus[0]];
   const rating = ratingForProduct(product.id);
   const sibling = otherFormat(product);
+  const best = bestValue(product);
+  const [inBox, setInBox] = useState(false);
+  const shot = variant.image ?? coverImage(product);
   const total = formatPrice(variant.price * qty);
   const cover = product.variants.find((v) => v.image);
-  const photographed = product.variants.filter((v) => v.image);
 
   // The phone buy bar shows once the main button has scrolled away above. The huge
   // bottom margin counts "still below the fold" as visible, so fast jumps register.
@@ -71,32 +76,47 @@ export default function ProductDetail({ product }: { product: Product }) {
 
       <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[1.12fr_1fr]">
         <div className="min-w-0">
-          <ProductPhoto
-            src={variant.image ?? coverImage(product)}
-            alt={`${product.name} ${variant.image ? variant.label : cover?.label ?? ""} ${product.form}`}
-            form={product.form}
-            sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 100vw"
-            preload
-            className="aspect-[4/3] rounded-card"
-          />
+          {inBox && shot ? (
+            <span className="flex aspect-square items-center overflow-hidden rounded-card bg-[#e3ddda] sm:aspect-[5/4]">
+              <Image
+                src={shot}
+                alt={`${product.name} ${product.form} with its box`}
+                width={762}
+                height={product.form === "vial" ? 762 : 335}
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                className={product.form === "vial" ? "h-full w-full object-cover" : "h-auto w-full"}
+              />
+            </span>
+          ) : (
+            <ProductPhoto
+              src={shot}
+              alt={`${product.name} ${variant.image ? variant.label : cover?.label ?? ""} ${product.form}`}
+              form={product.form}
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              preload
+              className="aspect-square rounded-card sm:aspect-[5/4] [&_img]:max-h-none sm:[&_img[src*=cut]]:max-w-[92%]"
+            />
+          )}
           {!variant.image && cover && (
             <p className="mt-2 text-sm text-ink-soft">Photo shows the {cover.label} {product.form}.</p>
           )}
-          {photographed.length > 1 && (
-            <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0.5">
-              {photographed.map((v) => (
-                <button
-                  key={v.label}
-                  onClick={() => setVariant(v)}
-                  aria-label={`Show ${v.label}`}
-                  aria-pressed={v === variant}
-                  className={`w-24 shrink-0 overflow-hidden rounded-control border-2 ${v === variant ? "border-navy" : "border-transparent hover:border-[#aab4c5]"}`}
-                >
-                  <ProductPhoto src={v.image} alt="" form={product.form} sizes="96px" className="aspect-[4/3]" />
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="mt-3 flex gap-2">
+            {[false, true].map((box) => (
+              <button
+                key={String(box)}
+                onClick={() => setInBox(box)}
+                aria-pressed={inBox === box}
+                aria-label={box ? "Show with box" : "Show product"}
+                className={`h-20 w-20 overflow-hidden rounded-control border-2 ${inBox === box ? "border-navy" : "border-line hover:border-[#aab4c5]"}`}
+              >
+                {box && shot ? (
+                  <Image src={shot} alt="" width={160} height={160} className="h-full w-full object-cover" />
+                ) : (
+                  <ProductPhoto src={shot} alt="" form={product.form} sizes="96px" className="h-full w-full" />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Buy box */}
@@ -120,30 +140,34 @@ export default function ProductDetail({ product }: { product: Product }) {
               )}
             </div>
 
-            <p className="mt-6 font-display text-4xl font-bold tracking-tight" aria-live="polite">{formatPrice(variant.price)}</p>
-            <p className="text-sm text-ink-soft">VAT included</p>
+            <p className="price mt-5 text-[2.75rem] leading-none" aria-live="polite">{formatPrice(variant.price)}</p>
+            <p className="mt-2 text-ink-soft">VAT included, {formatPerMg(variant)}</p>
 
             <div className="mt-6 space-y-5">
               {sibling && (
                 <Option label="Format">
-                  <span aria-current="true" className="flex min-h-12 items-center rounded-control border-2 border-navy px-5 font-semibold">
+                  <span aria-current="true" className="flex min-h-12 items-center rounded-control border-2 border-navy bg-gold-wash px-5 font-bold">
                     {FORM_LABEL[product.form].one}
                   </span>
-                  <Link href={`/shop/${sibling.id}`} className="flex min-h-12 items-center rounded-control border border-[#c3cad6] px-5 font-medium hover:border-navy">
+                  <Link href={`/shop/${sibling.id}`} className="flex min-h-12 items-center rounded-control border-2 border-line px-5 font-bold hover:border-[#aab4c5]">
                     {FORM_LABEL[sibling.form].one}
                   </Link>
                 </Option>
               )}
 
-              <Option label="Size">
+              <Option label="Size" grid>
                 {product.variants.map((v) => (
                   <button
                     key={v.label}
                     onClick={() => setVariant(v)}
                     aria-pressed={v === variant}
-                    className={`min-h-12 rounded-control px-4 ${v === variant ? "border-2 border-navy font-semibold" : "border border-[#c3cad6] font-medium hover:border-navy"}`}
+                    className={`relative min-h-16 rounded-control border-2 px-3 sm:px-4 py-2 text-left ${v === variant ? "border-navy bg-gold-wash" : "border-line hover:border-[#aab4c5]"}`}
                   >
-                    {v.label}
+                    {best?.variant === v && (
+                      <span className="absolute -top-3 right-2 rounded-md bg-[#0d6b3d] px-2 py-0.5 text-xs font-bold text-white">Best value</span>
+                    )}
+                    <span className="block font-bold">{v.label}</span>
+                    <span className="block text-sm text-ink-soft">{formatPrice(v.price)}</span>
                   </button>
                 ))}
               </Option>
@@ -155,7 +179,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 </div>
                 <p className="text-right">
                   <span className="block text-sm text-ink-soft">Your total</span>
-                  <span className="font-display text-2xl font-bold">{total}</span>
+                  <span className="price text-2xl">{total}</span>
                 </p>
               </div>
             </div>
@@ -226,7 +250,7 @@ export default function ProductDetail({ product }: { product: Product }) {
       >
         <p className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-sm text-ink-soft">{product.name}, {variant.label}</span>
-          <span className="font-display text-lg font-bold">{total}</span>
+          <span className="price text-xl">{total}</span>
         </p>
         <button onClick={add} className="btn-primary shrink-0 px-8">Add to cart</button>
       </div>
@@ -234,11 +258,11 @@ export default function ProductDetail({ product }: { product: Product }) {
   );
 }
 
-function Option({ label, children }: { label: string; children: React.ReactNode }) {
+function Option({ label, grid, children }: { label: string; grid?: boolean; children: React.ReactNode }) {
   return (
     <div role="group" aria-label={label}>
       <p className="mb-2 font-semibold">{label}</p>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      <div className={grid ? "grid grid-cols-3 gap-x-2 gap-y-3.5" : "flex flex-wrap gap-2"}>{children}</div>
     </div>
   );
 }

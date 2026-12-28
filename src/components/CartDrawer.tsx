@@ -13,6 +13,7 @@ import {
 import { CloseIcon, WhatsAppIcon } from "./icons";
 import Modal from "./Modal";
 import { ProductPhoto } from "./ProductPhoto";
+import CartExtras from "./CartExtras";
 import QtyStepper from "./QtyStepper";
 import CheckoutForm from "./CheckoutForm";
 
@@ -158,7 +159,7 @@ function Drawer({ view }: { view: CartView }) {
               const photo = product?.variants.find((v) => v.label === l.variantLabel)?.image ?? (product && coverImage(product));
               return (
                 <li key={`${l.productId}-${l.variantLabel}`} className="flex gap-4 py-4">
-                  <ProductPhoto src={photo} alt="" form={l.form} sizes="96px" className="h-20 w-24 shrink-0 rounded-control" />
+                  <ProductPhoto src={photo} alt="" form={l.form} sizes="96px" className="h-24 w-24 shrink-0 rounded-control" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
                       <Link href={`/shop/${l.productId}`} onClick={closeCart} className="font-semibold leading-snug hover:underline">{l.name}</Link>
@@ -178,6 +179,7 @@ function Drawer({ view }: { view: CartView }) {
                 </li>
               );
             })}
+            <CartExtras />
           </ul>
         )}
 
@@ -185,7 +187,7 @@ function Drawer({ view }: { view: CartView }) {
           <div className="shrink-0 border-t border-line p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
             <div className="flex items-baseline justify-between">
               <span className="font-semibold">Subtotal</span>
-              <span className="font-display text-2xl font-bold">{fmt(subtotal)}</span>
+              <span className="price text-3xl">{fmt(subtotal)}</span>
             </div>
             <p className="mt-1 text-sm text-ink-soft">Prices include VAT. We confirm delivery with you on WhatsApp.</p>
             {step === "cart" ? (

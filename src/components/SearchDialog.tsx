@@ -50,7 +50,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
                       onClick={onClose}
                       className="flex items-center gap-4 rounded-control p-3 hover:bg-wash"
                     >
-                      <ProductPhoto src={coverImage(p)} alt="" form={p.form} sizes="80px" className="h-14 w-20 shrink-0 rounded-md" />
+                      <ProductPhoto src={coverImage(p)} alt="" form={p.form} sizes="80px" className="h-16 w-16 shrink-0 rounded-md" />
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold">{p.name}</span>
                         <span className="block text-sm text-ink-soft">{formatLabel(p)}</span>

@@ -63,13 +63,13 @@ export default function Header() {
   );
 
   return (
-    <header className="on-navy sticky top-0 z-50 bg-navy text-white">
+    <header className="on-navy sticky top-0 z-50 bg-navy-deep text-white">
       <div className="shell flex h-16 items-center gap-2 lg:h-[4.75rem]">
         <Link href="/" className="shrink-0" onClick={close}>
           <LogoOnNavy />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="ml-6 hidden items-center gap-1 text-[0.9375rem] font-medium lg:flex">
+        <nav ref={navRef} aria-label="Main" className="ml-6 hidden items-center gap-1 text-base font-semibold lg:flex">
           <div className="relative">
             {menuButton("shop", "Shop")}
             {menu === "shop" && (
@@ -110,6 +110,7 @@ export default function Header() {
               </div>
             )}
           </div>
+          <Link href="/#deals" onClick={close} className={`${navLink} text-gold`}>Best value</Link>
           <Link href="/coa" onClick={close} className={navLink}>Lab results (COAs)</Link>
           <Link href="/reviews" onClick={close} className={navLink}>Reviews</Link>
           <div className="relative">
@@ -135,7 +136,7 @@ export default function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mr-2 hidden h-11 items-center gap-2 rounded-control px-3 text-[0.9375rem] font-medium hover:bg-navy-line xl:flex"
+            className="mr-2 hidden h-11 items-center gap-2 rounded-control px-3 font-semibold hover:bg-navy-line xl:flex"
           >
             <WhatsAppIcon width={18} height={18} />
             {WHATSAPP_DISPLAY}
@@ -188,7 +189,7 @@ export default function Header() {
                 </li>
               </ul>
               <ul className="pt-3">
-                {[{ href: "/coa", label: "Lab results (COAs)" }, { href: "/reviews", label: "Reviews" }, ...HELP].map((l) => (
+                {[{ href: "/#deals", label: "Best value sizes" }, { href: "/coa", label: "Lab results (COAs)" }, { href: "/reviews", label: "Reviews" }, ...HELP].map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} onClick={closePanel} className="flex min-h-11 items-center">{l.label}</Link>
                   </li>
