@@ -30,7 +30,7 @@ export function DnaMark({ size = 30, className }: { size?: number; className?: s
 }
 
 /** Horizontal lockup for navy backgrounds. */
-export function LogoOnNavy({ className = "h-9 w-auto max-[359px]:h-7 lg:h-11" }: { className?: string }) {
+export function LogoOnNavy({ className = "h-9 w-auto max-[389px]:h-8 max-[349px]:h-[26px] lg:h-11" }: { className?: string }) {
   const id = useId();
   return (
     <svg role="img" aria-label="Khaleej Peptides" viewBox="-5 -10 735 126" className={className}>
