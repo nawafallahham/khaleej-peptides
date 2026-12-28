@@ -2,7 +2,7 @@
 
 export const WHATSAPP_NUMBER = "971544952206";
 export const WHATSAPP_DISPLAY = "+971 54 495 2206";
-export const SUPPORT_EMAIL = "support@khaleejpeptides.com";
+export const SUPPORT_EMAIL = "support@khaleejpeptides.me";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://khaleejpeptides.me").replace(/\/$/, "");
 
 /** wa.me link, optionally with a pre-written message. */

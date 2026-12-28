@@ -66,10 +66,10 @@ export default function AboutPage() {
         <p className="leading-relaxed text-ink-soft">
           Questions about our materials, testing, or a certificate of analysis? Write to{" "}
           <a
-            href="mailto:support@khaleejpeptides.com"
+            href="mailto:support@khaleejpeptides.me"
             className="link"
           >
-            support@khaleejpeptides.com
+            support@khaleejpeptides.me
           </a>
           . Khaleej Peptides · United Arab Emirates.
         </p>
