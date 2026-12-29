@@ -805,13 +805,14 @@ const CATALOGUE: Product[] = [
     mechanism:
       "GLP-X3, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
     variants: [
-      { label: "60 mg", mg: 60, price: 1250, image: "/products/glp-x3-vial-60mg.jpg" },
+      { label: "60 mg", mg: 60, price: 750, image: "/products/glp-x3-vial-60mg.jpg" },
     ],
     molecular: { formula: "C221H342N46O68", weight: "4731.3 g/mol", cas: "2381089-83-2" },
     purity: "99.4%",
   },
   {
     id: "tesamorelin-vial",
+    hidden: true,
     name: "Tesamorelin",
     subtitle: "Lyophilised powder — vial",
     form: "vial",
@@ -836,7 +837,7 @@ const CATALOGUE: Product[] = [
     category: "peptides",
     mechanism:
       "CJC-1295 + Ipamorelin, 99% purity, for laboratory research use. A research blend of a GHRH-analogue peptide and a selective ghrelin-receptor agonist, studied in vitro for growth-hormone secretagogue activity.",
-    variants: [{ label: "20 mg", mg: 20, price: 650, image: "/products/cjc-ipamorelin-vial-20mg.png" }],
+    variants: [{ label: "20 mg", mg: 20, price: 450, image: "/products/cjc-ipamorelin-vial-20mg.png" }],
     molecular: { cas: "863288-34-0 / 170851-70-4" },
     purity: "99%+",
   },
@@ -851,7 +852,7 @@ const CATALOGUE: Product[] = [
     category: "peptides",
     mechanism:
       "MOTS-C, 99.9% purity, for laboratory research use. A mitochondrial-derived peptide studied in vitro and in animal models for its role in AMPK-pathway and metabolic signalling.",
-    variants: [{ label: "40 mg", mg: 40, price: 750, image: "/products/mots-c-vial-40mg.png" }],
+    variants: [{ label: "40 mg", mg: 40, price: 450, image: "/products/mots-c-vial-40mg.png" }],
     molecular: { sequence: "MRWQEMGYIFYPRKLR", formula: "C101H152N28O22S2", weight: "2174.6 g/mol", cas: "1627580-64-6" },
     purity: "99.9%",
   },
@@ -866,12 +867,13 @@ const CATALOGUE: Product[] = [
     category: "peptides",
     mechanism:
       "GHK-Cu, 99.8% purity, for laboratory research use. A copper-binding tripeptide investigated in vitro for its role in collagen and extracellular-matrix gene expression.",
-    variants: [{ label: "100 mg", mg: 100, price: 550, image: "/products/ghk-cu-vial-100mg.png" }],
+    variants: [{ label: "100 mg", mg: 100, price: 275, image: "/products/ghk-cu-vial-100mg.png" }],
     molecular: { sequence: "Gly-His-Lys (Cu²⁺)", formula: "C14H24N6O4·Cu", weight: "403.9 g/mol", cas: "49557-75-7" },
     purity: "99.8%",
   },
   {
     id: "wolverine-vial",
+    hidden: true,
     name: "Wolverine Stack",
     subtitle: "BPC-157 + TB-500 — vial",
     form: "vial",
@@ -896,12 +898,13 @@ const CATALOGUE: Product[] = [
     category: "peptides",
     mechanism:
       "GLOW, 99% purity, for laboratory research use. A research blend of GHK-Cu, BPC-157, and TB-500 studied in vitro for roles in extracellular-matrix and angiogenesis pathways.",
-    variants: [{ label: "70 mg", mg: 70, price: 750, image: "/products/glow-vial-70mg.png" }],
+    variants: [{ label: "70 mg", mg: 70, price: 600, image: "/products/glow-vial-70mg.png" }],
     molecular: {},
     purity: "99%+",
   },
   {
     id: "klow-vial",
+    hidden: true,
     name: "KLOW",
     subtitle: "GHK-Cu + BPC-157 + TB-500 + KPV — vial",
     form: "vial",

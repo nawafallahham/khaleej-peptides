@@ -18,7 +18,7 @@ const PROMISES = [
 ];
 
 const HERO_VIALS = [
-  { id: "klow-vial", src: "/products/klow-vial-80mg.png", label: "KLOW vial", place: "left-[12%] top-[14%] w-[22%] -rotate-6" },
+  { id: "glow-vial", src: "/products/glow-vial-70mg.png", label: "GLOW vial", place: "left-[12%] top-[14%] w-[22%] -rotate-6" },
   { id: "ghk-cu-vial", src: "/products/ghk-cu-vial-100mg.png", label: "GHK-Cu vial", place: "right-[10%] top-[8%] w-[22%] rotate-6" },
   { id: "retatrutide-vial", src: "/products/glp-x3-vial-60mg.jpg", label: "GLP-X3 vial", place: "left-[37%] top-0 w-[27%]" },
 ];
