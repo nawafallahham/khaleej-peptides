@@ -794,7 +794,6 @@ const CATALOGUE: Product[] = [
   // ============================== VIALS ==============================
   {
     id: "retatrutide-vial",
-    hidden: true,
     aliases: ["retatrutide", "reta", "glp3"],
     name: "GLP-X3",
     subtitle: "Lyophilised powder — vial",
@@ -813,7 +812,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "tesamorelin-vial",
-    hidden: true,
     name: "Tesamorelin",
     subtitle: "Lyophilised powder — vial",
     form: "vial",
@@ -829,7 +827,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "cjc-ipamorelin-vial",
-    hidden: true,
     name: "CJC-1295 + Ipamorelin Blend",
     subtitle: "Lyophilised powder — vial",
     form: "vial",
@@ -845,7 +842,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "mots-c-vial",
-    hidden: true,
     name: "MOTS-C",
     subtitle: "Lyophilised powder — vial",
     form: "vial",
@@ -861,7 +857,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "ghk-cu-vial",
-    hidden: true,
     name: "GHK-Cu",
     subtitle: "Copper Tripeptide-1 — vial",
     form: "vial",
@@ -877,7 +872,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "wolverine-vial",
-    hidden: true,
     name: "Wolverine Stack",
     subtitle: "BPC-157 + TB-500 — vial",
     form: "vial",
@@ -893,7 +887,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "glow-vial",
-    hidden: true,
     name: "GLOW",
     subtitle: "GHK-Cu + BPC-157 + TB-500 — vial",
     form: "vial",
@@ -909,7 +902,6 @@ const CATALOGUE: Product[] = [
   },
   {
     id: "klow-vial",
-    hidden: true,
     name: "KLOW",
     subtitle: "GHK-Cu + BPC-157 + TB-500 + KPV — vial",
     form: "vial",
