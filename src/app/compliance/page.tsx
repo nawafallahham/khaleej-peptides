@@ -120,7 +120,7 @@ export default function CompliancePage() {
         <h2 className="mb-3 font-display text-xl font-bold">Reporting Concerns</h2>
         <p className="leading-relaxed text-ink-soft">
           If you have a compliance concern, a misuse you&rsquo;ve witnessed, a counterfeit Khaleej
-          Peptides vial in circulation, or a regulatory question, write to{" "}
+          Peptides product in circulation, or a regulatory question, write to{" "}
           <a
             href="mailto:support@khaleejpeptides.com"
             className="link"

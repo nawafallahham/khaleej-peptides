@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Khaleej Peptides | Research Peptides in the UAE",
   description:
-    "Premium research-grade peptides, third-party tested to a minimum 99% purity. Pens & vials with fast delivery across the UAE.",
+    "Premium research-grade peptides, third-party tested to a minimum 99% purity. Fast delivery across the UAE.",
   openGraph: {
     title: "Khaleej Peptides | Research Peptides in the UAE",
     description:

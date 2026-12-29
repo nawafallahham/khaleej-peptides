@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FORM_LABEL, PRODUCTS, formatPrice, fromPrice, type Form } from "@/lib/products";
+import { FORM_LABEL, HAS_VIALS, PRODUCTS, formatPrice, fromPrice, type Form } from "@/lib/products";
 import { FAQ } from "@/lib/faq";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/constants";
 import Accordion from "@/components/Accordion";
@@ -17,10 +17,10 @@ const PROMISES = [
   { icon: CardIcon, title: "Card on delivery", text: "Pay the courier, or use a secure link beforehand." },
 ];
 
-const HERO_VIALS = [
-  { id: "klow-vial", src: "/products/klow-vial-80mg.png", label: "KLOW vial", place: "left-[12%] top-[14%] w-[22%] -rotate-6" },
-  { id: "ghk-cu-vial", src: "/products/ghk-cu-vial-100mg.png", label: "GHK-Cu vial", place: "right-[10%] top-[8%] w-[22%] rotate-6" },
-  { id: "retatrutide-vial", src: "/products/glp-x3-vial-60mg.jpg", label: "GLP-X3 vial", place: "left-[37%] top-0 w-[27%]" },
+const HERO = [
+  { id: "tb-500", src: "/products/cut/tb-500-10mg.webp", label: "TB-500 pen", place: "left-[2%] top-[13%] w-[84%]" },
+  { id: "rt-10", src: "/products/cut/glp-x3-60mg.webp", label: "GLP-X3 pen", place: "left-[9%] top-[36%] w-[88%]" },
+  { id: "ss-31", src: "/products/ss-31-50mg.png", label: "SS-31 pen", place: "left-[20%] top-[60%] w-[82%]" },
 ];
 
 const FORMATS: { form: Form; tone: string; art: React.ReactNode }[] = [
@@ -64,14 +64,11 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto my-5 aspect-[1.32] w-full max-w-[42rem] lg:my-0">
-            {HERO_VIALS.map((v) => (
-              <Link key={v.id} href={`/shop/${v.id}`} aria-label={v.label} className={`absolute ${v.place}`}>
-                <ProductCutout src={v.src} alt="" form="vial" preload sizes="(min-width: 1024px) 210px, 32vw" className="h-auto w-full" />
+            {HERO.map((h) => (
+              <Link key={h.id} href={`/shop/${h.id}`} aria-label={h.label} className={`absolute -rotate-[17deg] ${h.place}`}>
+                <ProductCutout src={h.src} alt="" form="pen" preload sizes="(min-width: 1024px) 600px, 88vw" className="h-auto w-full" />
               </Link>
             ))}
-            <Link href="/shop/ss-31" aria-label="SS-31 pen" className="absolute bottom-0 left-0 w-full">
-              <ProductCutout src="/products/ss-31-50mg.png" alt="Khaleej Peptides pen" form="pen" preload sizes="(min-width: 1024px) 680px, 100vw" className="h-auto w-full" />
-            </Link>
           </div>
         </div>
       </section>
@@ -90,21 +87,23 @@ export default function Home() {
         </ul>
       </section>
 
-      <section aria-label="Shop by format" className="shell grid gap-3 pt-8 sm:grid-cols-2 sm:gap-4 sm:pt-12">
-        {FORMATS.map((f) => {
-          const items = PRODUCTS.filter((p) => p.form === f.form);
-          return (
-            <Link key={f.form} href={`/shop?format=${f.form}`} className={`group relative flex h-44 items-center overflow-hidden rounded-card p-6 sm:h-56 sm:p-8 ${f.tone}`}>
-              <span className="relative z-10">
-                <span className="block font-display text-3xl font-black [font-stretch:125%] sm:text-4xl">{FORM_LABEL[f.form].many}</span>
-                <span className="mt-1 block font-medium">From {formatPrice(Math.min(...items.map(fromPrice)))}</span>
-                <span className="mt-4 inline-block rounded-control bg-gold px-4 py-2.5 font-bold text-navy-deep">Shop {items.length} {FORM_LABEL[f.form].many.toLowerCase()}</span>
-              </span>
-              {f.art}
-            </Link>
-          );
-        })}
-      </section>
+      {HAS_VIALS && (
+        <section aria-label="Shop by format" className="shell grid gap-3 pt-8 sm:grid-cols-2 sm:gap-4 sm:pt-12">
+          {FORMATS.map((f) => {
+            const items = PRODUCTS.filter((p) => p.form === f.form);
+            return (
+              <Link key={f.form} href={`/shop?format=${f.form}`} className={`group relative flex h-44 items-center overflow-hidden rounded-card p-6 sm:h-56 sm:p-8 ${f.tone}`}>
+                <span className="relative z-10">
+                  <span className="block font-display text-3xl font-black [font-stretch:125%] sm:text-4xl">{FORM_LABEL[f.form].many}</span>
+                  <span className="mt-1 block font-medium">From {formatPrice(Math.min(...items.map(fromPrice)))}</span>
+                  <span className="mt-4 inline-block rounded-control bg-gold px-4 py-2.5 font-bold text-navy-deep">Shop {items.length} {FORM_LABEL[f.form].many.toLowerCase()}</span>
+                </span>
+                {f.art}
+              </Link>
+            );
+          })}
+        </section>
+      )}
 
       <section id="catalogue" className="shell py-12 sm:py-16">
         <h2 className="h-section mb-5">Shop everything</h2>

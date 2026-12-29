@@ -137,7 +137,7 @@ function Drawer({ view }: { view: CartView }) {
         {empty ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
             <p className="font-display text-xl font-bold">Your cart is empty</p>
-            <p className="mt-2 max-w-xs text-ink-soft">Add a pen or vial and it will show up here, ready to send to us on WhatsApp.</p>
+            <p className="mt-2 max-w-xs text-ink-soft">Add a product and it will show up here, ready to send to us on WhatsApp.</p>
             <Link href="/shop" onClick={closeCart} className="btn-primary mt-6">Browse products</Link>
           </div>
         ) : step === "details" ? (

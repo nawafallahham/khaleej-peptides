@@ -1,7 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PRODUCTS, coverImage, getProduct } from "@/lib/products";
+import { PRODUCTS, coverImage, getProduct, isRetired } from "@/lib/products";
 import { SUPPORT_EMAIL, whatsappLink } from "@/lib/constants";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { LogoOnNavy } from "@/components/Logo";
@@ -34,6 +34,11 @@ export default async function CoaPage({
 }) {
   const { id } = await params;
   const product = getProduct(id);
+  // Old links to products we no longer sell go to the pen version, or the full list.
+  if (!product && isRetired(id)) {
+    const pen = getProduct(id === "retatrutide-vial" ? "rt-10" : id.replace(/-vial$/, ""));
+    redirect(pen ? `/coa/${pen.id}` : "/coa");
+  }
   if (!product) notFound();
 
   return (

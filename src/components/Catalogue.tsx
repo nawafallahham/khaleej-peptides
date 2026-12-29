@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FOCUS_META, FORM_LABEL, PRODUCTS, fromPrice, type Focus, type Form, type Product } from "@/lib/products";
+import { FOCUS_META, FORM_LABEL, HAS_VIALS, PRODUCTS, fromPrice, type Focus, type Form, type Product } from "@/lib/products";
 import ProductCard from "./ProductCard";
 
 type Sort = "featured" | "low" | "high" | "az";
@@ -36,18 +36,20 @@ function Grid({ filter, onFilter, initial }: { filter: Filter; onFilter: (f: Fil
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="grid w-full grid-cols-3 gap-1 rounded-control bg-wash p-1 sm:w-auto" role="group" aria-label="Format">
-          {FORMS.map((f) => (
-            <button
-              key={f ?? "all"}
-              aria-pressed={filter.form === f}
-              onClick={() => onFilter({ ...filter, form: f })}
-              className={`min-h-11 rounded-md px-5 font-bold ${filter.form === f ? "bg-navy text-white" : "text-ink-soft hover:text-ink"}`}
-            >
-              {f ? FORM_LABEL[f].many : "All"}
-            </button>
-          ))}
-        </div>
+        {HAS_VIALS && (
+          <div className="grid w-full grid-cols-3 gap-1 rounded-control bg-wash p-1 sm:w-auto" role="group" aria-label="Format">
+            {FORMS.map((f) => (
+              <button
+                key={f ?? "all"}
+                aria-pressed={filter.form === f}
+                onClick={() => onFilter({ ...filter, form: f })}
+                className={`min-h-11 rounded-md px-5 font-bold ${filter.form === f ? "bg-navy text-white" : "text-ink-soft hover:text-ink"}`}
+              >
+                {f ? FORM_LABEL[f].many : "All"}
+              </button>
+            ))}
+          </div>
+        )}
         <p className="text-ink-soft" aria-live="polite">{list.length} {list.length === 1 ? "product" : "products"}</p>
         <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="input ml-auto w-auto font-semibold">
           <option value="featured">Best sellers first</option>
@@ -113,7 +115,7 @@ export function ShopCatalogue() {
   const area = params.get("area");
   const filter = useMemo<Filter>(
     () => ({
-      form: form === "pen" || form === "vial" ? form : null,
+      form: HAS_VIALS && (form === "pen" || form === "vial") ? form : null,
       area: AREAS.includes(area as Focus) ? (area as Focus) : null,
     }),
     [form, area]

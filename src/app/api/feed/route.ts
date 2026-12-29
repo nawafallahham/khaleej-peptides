@@ -24,6 +24,12 @@ const FEED_EXCLUDED_PRODUCTS = new Set<string>([
   "tesamorelin-vial",         // Tesamorelin vial
   "pt-141",                   // FDA-approved (Vyleesi / Bremelanotide)
   "igf-1-lr3",                // Recombinant growth factor — high refusal risk
+  // Added with the pen price list. Several are prescription drugs somewhere
+  // (oxytocin, thymosin alpha-1, VIP) or GLP-1-class (cagrilintide), so all
+  // stay out until each one has been checked against Google's policy.
+  "cagrilintide", "ahk-cu", "kpv", "epitalon", "dihexa", "vip", "5-amino-1mq",
+  "glutathione", "thymosin-alpha-1", "hgh-fragment-176-191", "tb-500",
+  "foxo4-dri", "snap-8", "oxytocin", "pinealon", "ara-290",
 ]);
 
 /** Escape the five XML predefined entities. */
