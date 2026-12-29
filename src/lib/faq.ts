@@ -1,3 +1,5 @@
+import { HAS_VIALS } from "./products";
+
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "How do I place an order?",
@@ -11,10 +13,14 @@ export const FAQ: { q: string; a: string }[] = [
     q: "How long does delivery take?",
     a: "Orders are dispatched within 24 hours across the UAE. We confirm the delivery time and any delivery charge with you on WhatsApp.",
   },
-  {
-    q: "What is the difference between pens and vials?",
-    a: "Pens come pre-filled, so there is no reconstitution step. Vials hold lyophilised powder that you reconstitute in the lab, which gives you control over concentration.",
-  },
+  ...(HAS_VIALS
+    ? [
+        {
+          q: "What is the difference between pens and vials?",
+          a: "Pens come pre-filled, so there is no reconstitution step. Vials hold lyophilised powder that you reconstitute in the lab, which gives you control over concentration.",
+        },
+      ]
+    : []),
   {
     q: "Can I see a Certificate of Analysis?",
     a: "Yes. The COA library lists identity and purity data for every product. The batch-specific certificate for the lot you receive is available on request by WhatsApp or email.",

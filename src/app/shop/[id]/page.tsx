@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { FOCUS_META, PRODUCTS, coverImage, formatLabel, getProduct } from "@/lib/products";
+import { FOCUS_META, PRODUCTS, coverImage, formatLabel, getProduct, isRetired } from "@/lib/products";
 import ProductDetail from "@/components/ProductDetail";
 import ProductCard from "@/components/ProductCard";
 import ReviewCard, { RatingSummary } from "@/components/ReviewCard";
@@ -38,6 +38,11 @@ export default async function ProductPage({
 }) {
   const { id } = await params;
   const product = getProduct(id);
+  // Old links to products we no longer sell go to the pen version, or the full list.
+  if (!product && isRetired(id)) {
+    const pen = getProduct(id === "retatrutide-vial" ? "rt-10" : id.replace(/-vial$/, ""));
+    redirect(pen ? `/shop/${pen.id}` : "/shop");
+  }
   if (!product) notFound();
 
   const related = PRODUCTS.filter(

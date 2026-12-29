@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SUPPORT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/constants";
+import { HAS_VIALS } from "@/lib/products";
 import { LogoOnNavy } from "./Logo";
 
 const COLUMNS = [
@@ -7,8 +8,7 @@ const COLUMNS = [
     title: "Shop",
     links: [
       ["/shop", "All products"],
-      ["/shop?format=pen", "Pens"],
-      ["/shop?format=vial", "Vials"],
+      ...(HAS_VIALS ? [["/shop?format=pen", "Pens"], ["/shop?format=vial", "Vials"]] : [["/#deals", "Best value sizes"]]),
       ["/reviews", "Customer reviews"],
     ],
   },
@@ -16,7 +16,7 @@ const COLUMNS = [
     title: "Resources",
     links: [
       ["/coa", "Lab results (COAs)"],
-      ["/calculator", "Concentration calculator"],
+      ...(HAS_VIALS ? [["/calculator", "Concentration calculator"]] : []),
       ["/faq", "FAQ"],
       ["/about", "About us"],
     ],
@@ -39,7 +39,7 @@ export default function Footer() {
       <div className="shell grid gap-x-8 gap-y-10 py-14 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <LogoOnNavy />
-          <p className="mt-5 max-w-xs">Research-grade peptides in pens and vials, supplied across the United Arab Emirates.</p>
+          <p className="mt-5 max-w-xs">Research-grade peptides in {HAS_VIALS ? "pens and vials" : "pre-filled pens"}, supplied across the United Arab Emirates.</p>
           <p className="mt-5 flex flex-col items-start">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center font-semibold text-white hover:underline">
               WhatsApp {WHATSAPP_DISPLAY}

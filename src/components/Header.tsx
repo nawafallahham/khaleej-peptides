@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FOCUS_META, FORM_LABEL, PRODUCTS, coverImage, type Focus, type Form } from "@/lib/products";
+import { FOCUS_META, FORM_LABEL, HAS_VIALS, PRODUCTS, coverImage, type Focus, type Form } from "@/lib/products";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/constants";
 import { useStore } from "@/lib/store";
 import { LogoOnNavy } from "./Logo";
@@ -12,13 +12,22 @@ import SearchDialog from "./SearchDialog";
 import { CartIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon, WhatsAppIcon } from "./icons";
 
 const AREAS = Object.keys(FOCUS_META) as Focus[];
-const FORMS: Form[] = ["pen", "vial"];
+// Picture tiles at the top of the menus: pens and vials when both are sold, otherwise two best sellers.
+const TILES = HAS_VIALS
+  ? (["pen", "vial"] as Form[]).map((f) => ({
+      href: `/shop?format=${f}`,
+      label: FORM_LABEL[f].many,
+      product: PRODUCTS.find((p) => p.form === f)!,
+    }))
+  : PRODUCTS.filter((p) => p.featured)
+      .slice(0, 2)
+      .map((p) => ({ href: `/shop/${p.id}`, label: p.name, product: p }));
 
 const HELP = [
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact us" },
   { href: "/delivery", label: "Delivery and returns" },
-  { href: "/calculator", label: "Concentration calculator" },
+  ...(HAS_VIALS ? [{ href: "/calculator", label: "Concentration calculator" }] : []),
   { href: "/about", label: "About us" },
 ];
 
@@ -79,15 +88,12 @@ export default function Header() {
                 style={{ animation: "pop-in 0.16s ease both" }}
               >
                 <div>
-                  <p className="mb-3 font-semibold">By format</p>
+                  <p className="mb-3 font-semibold">{HAS_VIALS ? "By format" : "Best sellers"}</p>
                   <div className="grid grid-cols-2 gap-3">
-                    {FORMS.map((f) => (
-                      <Link key={f} href={`/shop?format=${f}`} onClick={close} className="group">
-                        <ProductPhoto src={coverImage(PRODUCTS.find((p) => p.form === f)!)} alt="" form={f} sizes="160px" className="aspect-square rounded-control" />
-                        <span className="mt-2 block font-medium group-hover:underline">
-                          {FORM_LABEL[f].many}{" "}
-                          <span className="text-ink-soft">({PRODUCTS.filter((p) => p.form === f).length})</span>
-                        </span>
+                    {TILES.map((t) => (
+                      <Link key={t.href} href={t.href} onClick={close} className="group">
+                        <ProductPhoto src={coverImage(t.product)} alt="" form={t.product.form} sizes="160px" className="aspect-square rounded-control" />
+                        <span className="mt-2 block font-medium leading-snug group-hover:underline">{t.label}</span>
                       </Link>
                     ))}
                   </div>
@@ -171,10 +177,10 @@ export default function Header() {
             </div>
             <nav aria-label="Mobile" className="px-5 py-4">
               <div className="grid grid-cols-2 gap-3">
-                {FORMS.map((f) => (
-                  <Link key={f} href={`/shop?format=${f}`} onClick={closePanel}>
-                    <ProductPhoto src={coverImage(PRODUCTS.find((p) => p.form === f)!)} alt="" form={f} sizes="160px" className="aspect-[5/4] rounded-control" />
-                    <span className="mt-1.5 block font-semibold">{FORM_LABEL[f].many}</span>
+                {TILES.map((t) => (
+                  <Link key={t.href} href={t.href} onClick={closePanel}>
+                    <ProductPhoto src={coverImage(t.product)} alt="" form={t.product.form} sizes="160px" className="aspect-[5/4] rounded-control" />
+                    <span className="mt-1.5 block font-semibold leading-snug">{t.label}</span>
                   </Link>
                 ))}
               </div>

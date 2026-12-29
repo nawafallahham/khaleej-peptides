@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { HAS_VIALS } from "@/lib/products";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Calculator from "@/components/Calculator";
 
@@ -9,6 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function CalculatorPage() {
+  // Pens come pre-filled, so there is nothing to work out until vials are back.
+  if (!HAS_VIALS) redirect("/shop");
+
   return (
     <div className="shell max-w-5xl pb-20">
       <Breadcrumbs trail={[]} here="Calculator" />

@@ -5,7 +5,7 @@ import { CatalogueFallback, ShopCatalogue } from "@/components/Catalogue";
 
 export const metadata: Metadata = {
   title: "Shop Research Peptides | Khaleej Peptides",
-  description: "Browse research peptide pens and vials by format and research area. Prices in AED, VAT included, with delivery across the UAE.",
+  description: "Browse research peptide pens by research area. Prices in AED, VAT included, with delivery across the UAE.",
 };
 
 export default function ShopPage() {

@@ -53,7 +53,7 @@ export default function AboutPage() {
 
       <Section title="Sourcing &amp; Transparency">
         <p>
-          Products are supplied as lyophilised powder in sealed, single-use research vials, stored
+          Products are supplied sealed, stored
           and shipped cold-chain where appropriate. We publish each material&rsquo;s CAS number,
           molecular formula and mass, sequence, purity specification, and storage conditions so
           researchers can verify what they receive. Where a standard product identifier does not
