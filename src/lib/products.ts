@@ -75,6 +75,8 @@ export interface Product {
   form: Form;
   focus: Focus[];
   cap: string; // css color for cap indicator
+  /** other names people search for */
+  aliases?: string[];
   /** short chemical-class descriptor, e.g. "Synthetic pentadecapeptide" */
   summary: string;
   /** neutral, research-framed mechanism sentence (intro, meta, og, feed) */
@@ -101,22 +103,23 @@ export const PRODUCTS: Product[] = [
   // ========================= INJECTION PENS =========================
   {
     id: "rt-10",
-    name: "GLP3 Reta",
+    aliases: ["retatrutide", "reta", "glp3"],
+    images: ["/products/glp-x3.jpg"],
+    name: "GLP-X3",
     form: "pen",
     focus: ["weightloss"],
     cap: CAP.gold,
     summary: "Synthetic triple-agonist peptide (GLP-1 / GIP / glucagon receptors)",
     category: "peptides",
     mechanism:
-      "GLP3 Reta, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
+      "GLP-X3, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
     variants: [
-      { label: "10 mg", mg: 10, price: 650, image: "/products/retatrutide-10mg.png", sku: "rt-10" },
-      { label: "20 mg", mg: 20, price: 900, image: "/products/retatrutide-20mg.png" },
-      { label: "30 mg", mg: 30, price: 1100, image: "/products/retatrutide-30mg.png" },
-      { label: "40 mg", mg: 40, price: 1250, image: "/products/retatrutide-40mg.png" },
-      // No 50 mg photo exists yet: add `image: "/products/retatrutide-50mg.png"` once it does.
-      { label: "50 mg", mg: 50, price: 1400 },
-      { label: "60 mg", mg: 60, price: 1500, image: "/products/retatrutide-60mg.png" },
+      { label: "10 mg", mg: 10, price: 650, image: "/products/cut/glp-x3-10mg.webp", sku: "rt-10" },
+      { label: "20 mg", mg: 20, price: 900, image: "/products/cut/glp-x3-20mg.webp" },
+      { label: "30 mg", mg: 30, price: 1100, image: "/products/cut/glp-x3-30mg.webp" },
+      { label: "40 mg", mg: 40, price: 1250, image: "/products/cut/glp-x3-40mg.webp" },
+      { label: "50 mg", mg: 50, price: 1400, image: "/products/cut/glp-x3-50mg.webp" },
+      { label: "60 mg", mg: 60, price: 1500, image: "/products/cut/glp-x3-60mg.webp" },
     ],
     molecular: { formula: "C221H342N46O68", weight: "4731.3 g/mol", cas: "2381089-83-2" },
     purity: "99.4%",
@@ -124,7 +127,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "retatrutide-cagrilintide",
-    name: "GLP3 Reta + Cagrilintide",
+    aliases: ["retatrutide", "reta", "glp3"],
+    name: "GLP-X3 + Cagrilintide",
     subtitle: "Triple agonist + amylin analogue blend",
     form: "pen",
     focus: ["weightloss"],
@@ -132,7 +136,7 @@ export const PRODUCTS: Product[] = [
     summary: "Peptide research blend (triple-agonist + amylin analogue)",
     category: "peptides",
     mechanism:
-      "GLP3 Reta + Cagrilintide, 99% purity, for laboratory research use. A research blend of a GLP-1/GIP/glucagon triple-agonist peptide and a long-acting amylin-analogue peptide, investigated in vitro for incretin- and amylin-receptor activity.",
+      "GLP-X3 + Cagrilintide, 99% purity, for laboratory research use. A research blend of a GLP-1/GIP/glucagon triple-agonist peptide and a long-acting amylin-analogue peptide, investigated in vitro for incretin- and amylin-receptor activity.",
     variants: [
       { label: "30 mg + 5 mg", mg: 35, price: 1250, image: "/products/retatrutide-cagrilintide-30mg-5mg.png" },
       { label: "40 mg + 10 mg", mg: 50, price: 1550, image: "/products/retatrutide-cagrilintide-40mg-10mg.png" },
@@ -482,7 +486,8 @@ export const PRODUCTS: Product[] = [
   // ============================== VIALS ==============================
   {
     id: "retatrutide-vial",
-    name: "GLP3 Reta",
+    aliases: ["retatrutide", "reta", "glp3"],
+    name: "GLP-X3",
     subtitle: "Lyophilised powder — vial",
     form: "vial",
     focus: ["weightloss"],
@@ -490,7 +495,7 @@ export const PRODUCTS: Product[] = [
     summary: "Synthetic triple-agonist peptide (GLP-1 / GIP / glucagon receptors)",
     category: "peptides",
     mechanism:
-      "GLP3 Reta, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
+      "GLP-X3, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
     variants: [
       { label: "60 mg", mg: 60, price: 1250, image: "/products/retatrutide-vial-60mg.png" },
     ],
@@ -648,7 +653,7 @@ export function searchProducts(query: string): Product[] {
   const words = query.toLowerCase().split(/[\s+]+/).filter(Boolean);
   if (!words.length) return [];
   return PRODUCTS.filter((p) => {
-    const hay = [p.id, p.name, p.subtitle, p.summary, p.form, p.molecular.cas, ...p.variants.map((v) => v.image)]
+    const hay = [p.id, p.name, ...(p.aliases ?? []), p.subtitle, p.summary, p.form, p.molecular.cas, ...p.variants.map((v) => v.image)]
       .join(" ")
       .toLowerCase();
     return words.every((w) => hay.includes(w) || hay.replace(/[-\s]/g, "").includes(w.replace(/-/g, "")));
@@ -674,7 +679,8 @@ export function formatPerMg(v: Variant): string {
   return `${n.toLocaleString("en-US", { maximumFractionDigits: n < 100 ? 1 : 0 })} AED per mg`;
 }
 
-/** Background-free version of a product photo. Every file in /products has one. */
+/** Background-free version of a product photo. Newer products only have this version. */
 export function cutout(src: string): string {
+  if (src.includes("/cut/")) return src;
   return src.replace("/products/", "/products/cut/").replace(/\.png$/, ".webp");
 }
