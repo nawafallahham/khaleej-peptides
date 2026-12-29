@@ -28,7 +28,7 @@ export default function DeliveryPage() {
         </section>
         <section>
           <h2>Returns and refunds</h2>
-          <p>Request a return within 48 hours of delivery. Items must be unopened, unused and in their original packaging. Once a return is approved, we refund your original payment method within 5 to 10 business days. Delivery charges are not refunded unless the return is due to our error.</p>
+          <p>Request a return within 30 days of delivery. Items must be unopened, unused and in their original packaging. Once a return is approved, we refund your original payment method within 5 to 10 business days. Delivery charges are not refunded unless the return is due to our error.</p>
           <p className="mt-3">
             To start one, <a className="link" href={whatsappLink("Hi Khaleej Peptides! I'd like to request a return. My order reference is: ")} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> or email{" "}
             <a className="link" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. The full terms are in our <Link className="link" href="/terms">Terms of sale</Link>.

@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
-        {/* Google tag (gtag.js) — Google Ads AW-18299175469 (site-wide, once per page) */}
+        {/* Google tag (gtag.js) — Google Ads + GA4 (site-wide, once per page) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18299175469"
           strategy="afterInteractive"
@@ -47,6 +47,7 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18299175469');
+            ${process.env.NEXT_PUBLIC_GA4_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GA4_ID}');` : ""}
           `}
         </Script>
         <StoreProvider>

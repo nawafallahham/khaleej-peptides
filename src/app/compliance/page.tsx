@@ -122,10 +122,10 @@ export default function CompliancePage() {
           If you have a compliance concern, a misuse you&rsquo;ve witnessed, a counterfeit Khaleej
           Peptides vial in circulation, or a regulatory question, write to{" "}
           <a
-            href="mailto:support@khaleejpeptides.me"
+            href="mailto:support@khaleejpeptides.com"
             className="link"
           >
-            support@khaleejpeptides.me
+            support@khaleejpeptides.com
           </a>
           . Reports are read by the founding team.
         </p>
