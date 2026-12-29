@@ -20,7 +20,7 @@ const PROMISES = [
 const HERO_VIALS = [
   { id: "klow-vial", src: "/products/klow-vial-80mg.png", label: "KLOW vial", place: "left-[12%] top-[14%] w-[22%] -rotate-6" },
   { id: "ghk-cu-vial", src: "/products/ghk-cu-vial-100mg.png", label: "GHK-Cu vial", place: "right-[10%] top-[8%] w-[22%] rotate-6" },
-  { id: "retatrutide-vial", src: "/products/retatrutide-vial-60mg.png", label: "GLP3 Reta vial", place: "left-[37%] top-0 w-[27%]" },
+  { id: "retatrutide-vial", src: "/products/retatrutide-vial-60mg.png", label: "GLP-X3 vial", place: "left-[37%] top-0 w-[27%]" },
 ];
 
 const FORMATS: { form: Form; tone: string; art: React.ReactNode }[] = [
@@ -28,7 +28,7 @@ const FORMATS: { form: Form; tone: string; art: React.ReactNode }[] = [
     form: "pen",
     tone: "bg-navy text-white",
     art: (
-      <ProductCutout src="/products/retatrutide-60mg.png" alt="" form="pen" sizes="560px" className="absolute -right-[14%] top-[34%] h-auto w-[85%] max-w-none -rotate-[24deg] brightness-110" />
+      <ProductCutout src="/products/cut/glp-x3-60mg.webp" alt="" form="pen" sizes="560px" className="absolute -right-[14%] top-[34%] h-auto w-[85%] max-w-none -rotate-[24deg] brightness-110" />
     ),
   },
   {

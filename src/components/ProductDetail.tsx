@@ -8,6 +8,7 @@ import {
   FORM_LABEL,
   bestValue,
   coverImage,
+  cutout,
   formatPerMg,
   formatPrice,
   minPurity,
@@ -100,7 +101,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           {!variant.image && cover && (
             <p className="mt-2 text-sm text-ink-soft">Photo shows the {cover.label} {product.form}.</p>
           )}
-          <div className="mt-3 flex gap-2">
+          {shot && shot !== cutout(shot) && <div className="mt-3 flex gap-2">
             {[false, true].map((box) => (
               <button
                 key={String(box)}
@@ -116,7 +117,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 )}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Buy box */}

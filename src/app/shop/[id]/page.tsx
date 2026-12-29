@@ -26,7 +26,7 @@ export async function generateMetadata({
     openGraph: {
       title: titleTag,
       description: product.mechanism,
-      images: coverImage(product),
+      images: product.images?.[0] ?? coverImage(product),
     },
   };
 }
