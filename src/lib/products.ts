@@ -127,6 +127,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "retatrutide-cagrilintide",
+    images: ["/products/glp-x3-cagrilintide.jpg"],
     aliases: ["retatrutide", "reta", "glp3"],
     name: "GLP-X3 + Cagrilintide",
     subtitle: "Triple agonist + amylin analogue blend",
@@ -138,8 +139,8 @@ export const PRODUCTS: Product[] = [
     mechanism:
       "GLP-X3 + Cagrilintide, 99% purity, for laboratory research use. A research blend of a GLP-1/GIP/glucagon triple-agonist peptide and a long-acting amylin-analogue peptide, investigated in vitro for incretin- and amylin-receptor activity.",
     variants: [
-      { label: "30 mg + 5 mg", mg: 35, price: 1250, image: "/products/retatrutide-cagrilintide-30mg-5mg.png" },
-      { label: "40 mg + 10 mg", mg: 50, price: 1550, image: "/products/retatrutide-cagrilintide-40mg-10mg.png" },
+      { label: "30 mg + 5 mg", mg: 35, price: 1250, image: "/products/cut/glp-x3-cagrilintide-30mg-5mg.webp" },
+      { label: "40 mg + 10 mg", mg: 50, price: 1550, image: "/products/cut/glp-x3-cagrilintide-40mg-10mg.webp" },
     ],
     molecular: { cas: "2381089-83-2 / 1415456-99-3" },
     purity: "99%+",
@@ -497,7 +498,7 @@ export const PRODUCTS: Product[] = [
     mechanism:
       "GLP-X3, 99.4% purity, for laboratory research use. A synthetic peptide investigated in vitro and in animal models for agonist activity at GLP-1, GIP, and glucagon receptors.",
     variants: [
-      { label: "60 mg", mg: 60, price: 1250, image: "/products/retatrutide-vial-60mg.png" },
+      { label: "60 mg", mg: 60, price: 1250, image: "/products/glp-x3-vial-60mg.jpg" },
     ],
     molecular: { formula: "C221H342N46O68", weight: "4731.3 g/mol", cas: "2381089-83-2" },
     purity: "99.4%",
@@ -682,5 +683,5 @@ export function formatPerMg(v: Variant): string {
 /** Background-free version of a product photo. Newer products only have this version. */
 export function cutout(src: string): string {
   if (src.includes("/cut/")) return src;
-  return src.replace("/products/", "/products/cut/").replace(/\.png$/, ".webp");
+  return src.replace("/products/", "/products/cut/").replace(/\.(png|jpg)$/, ".webp");
 }
